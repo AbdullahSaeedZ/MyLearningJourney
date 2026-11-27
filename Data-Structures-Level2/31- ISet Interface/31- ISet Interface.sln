@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "31- ISet Interface", "31- ISet Interface.csproj", "{46B6D685-4063-4416-813B-5747E9D4EF1B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{46B6D685-4063-4416-813B-5747E9D4EF1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46B6D685-4063-4416-813B-5747E9D4EF1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46B6D685-4063-4416-813B-5747E9D4EF1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46B6D685-4063-4416-813B-5747E9D4EF1B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
