@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "1- What is Binary Tree", "1- What is Binary Tree.csproj", "{98CFD277-B4F7-4230-9818-FD498A2E2107}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{98CFD277-B4F7-4230-9818-FD498A2E2107}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98CFD277-B4F7-4230-9818-FD498A2E2107}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98CFD277-B4F7-4230-9818-FD498A2E2107}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98CFD277-B4F7-4230-9818-FD498A2E2107}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
