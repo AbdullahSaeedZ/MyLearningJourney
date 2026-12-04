@@ -20,7 +20,6 @@ namespace _7__Inorder_Tree_Traversal
     public class BinaryTree<T>
     {
         public BinaryTreeNode<T> Root { get; private set; }
-        public int Length { get; set; }
 
         public BinaryTree()
         { 
@@ -121,7 +120,7 @@ namespace _7__Inorder_Tree_Traversal
         Tree Shape (Inserted: 5, 3, 8, 1, 4, 6, 9):
                   [ 5 ]
                  /     \
-             [ 3 ]     [ 8 ]
+             [ 3 ]     [ 8 ]g
              /   \     /   \
           [ 1 ] [ 4 ] [ 6 ] [ 9 ]
 
