@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C# Collection Interfaces — Complete Quick Reference</title>
+<style>
+  :root {
+    --bg-app: #f1f5f9;
+    --bg-sidebar: #ffffff;
+    --bg-card: #ffffff;
+    --bg-subtle: #f8fafc;
+    --border: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-light: #64748b;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --green-bg: #f0fdf4;
+    --green-border: #bbf7d0;
+    --green-text: #166534;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --red-text: #991b1b;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --amber-text: #92400e;
+    --mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--sans);
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sidebar {
+    width: 268px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100vh;
+  }
+
+  .sidebar-header {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-header h1 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+  }
+
+  .sidebar-header p {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .search-box {
+    margin-top: 10px;
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-family: var(--sans);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    outline: none;
+  }
+
+  .search-box:focus {
+    border-color: var(--accent);
+    background: #ffffff;
+  }
+
+  .toc-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 10px;
+  }
+
+  .toc-group {
+    margin-bottom: 14px;
+  }
+
+  .toc-group-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    padding: 0 10px 5px;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 12.8px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.1s ease;
+    margin-bottom: 1px;
+  }
+
+  .toc-item:hover {
+    background: var(--bg-subtle);
+    color: var(--text-main);
+  }
+
+  .toc-item.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .toc-badge {
+    font-size: 10px;
+    font-family: var(--mono);
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: var(--text-light);
+  }
+
+  .toc-item.active .toc-badge {
+    background: #dbeafe;
+    color: var(--accent);
+  }
+
+  .sidebar-footer {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .nav-btn {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .nav-btn:hover {
+    background: #e2e8f0;
+  }
+
+  .main-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 20px 28px;
+  }
+
+  .slide-container {
+    max-width: 1320px;
+    width: 100%;
+    margin: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    padding: 24px 28px;
+    display: none;
+    flex-direction: column;
+  }
+
+  .slide-container.active {
+    display: flex;
+  }
+
+  .slide-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.25fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .visual-panel {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .panel-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-light);
+  }
+
+  .svg-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+  }
+
+  .diagram-walkthrough {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-main);
+    background: #ffffff;
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    border-radius: 0 6px 6px 0;
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .diagram-walkthrough code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+
+  .info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: space-between;
+  }
+
+  .slide-header-block {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+
+  .header-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .slide-category {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+
+  .namespace-pill {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  .slide-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+    font-family: var(--mono);
+  }
+
+  .slide-overview {
+    font-size: 13.8px;
+    line-height: 1.55;
+    color: var(--text-main);
+    margin-top: 6px;
+  }
+
+  .pros-cons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .pc-card {
+    border-radius: 8px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+  }
+
+  .pc-card.pros {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+  }
+
+  .pc-card.cons {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+  }
+
+  .pc-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .pc-card.pros .pc-title { color: var(--green-text); }
+  .pc-card.cons .pc-title { color: var(--red-text); }
+
+  .pc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    line-height: 1.48;
+    color: var(--text-main);
+  }
+
+  .pc-list code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    background: rgba(255,255,255,0.75);
+    padding: 0 4px;
+    border-radius: 3px;
+  }
+
+  .choose-box {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    border-radius: 8px;
+    padding: 13px 15px;
+  }
+
+  .choose-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--amber-text);
+    margin-bottom: 6px;
+  }
+
+  .choose-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13.2px;
+    line-height: 1.48;
+    color: var(--text-main);
+  }
+
+  .choose-list code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    background: rgba(255,255,255,0.75);
+    padding: 0 4px;
+    border-radius: 3px;
+  }
+
+  .api-strip {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .api-strip strong {
+    color: var(--text-main);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .api-code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+
+  .matrix-slide {
+    gap: 16px;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.4px;
+    text-align: left;
+  }
+
+  .matrix-table th {
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    font-weight: 700;
+    padding: 10px 11px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .matrix-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-main);
+  }
+
+  .matrix-table tr:nth-child(even) td {
+    background: #fafbfc;
+  }
+
+  .col-ds {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--accent) !important;
+    white-space: nowrap;
+  }
+
+  .col-mono {
+    font-family: var(--mono);
+    font-size: 11.5px;
+  }
+</style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>C# Collection Interfaces</h1>
+      <p>Quick Reference &amp; Revision</p>
+      <input type="text" class="search-box" id="tocSearch" placeholder="Filter interface (e.g. List, Set)..." oninput="filterToc(this.value)">
+    </div>
+
+    <div class="toc-scroll" id="tocContainer">
+      <div class="toc-group"><div class="toc-group-title">1. Foundations</div><button class="toc-item active" data-slide="0" onclick="goToSlide(0)"><span>Collection Interfaces & Hierarchy</span><span class="toc-badge">01</span></button></div><div class="toc-group"><div class="toc-group-title">2. Core Collection Contracts</div><button class="toc-item" data-slide="1" onclick="goToSlide(1)"><span>IEnumerable&lt;T&gt; & IEnumerator&lt;T&gt;</span><span class="toc-badge">02</span></button><button class="toc-item" data-slide="2" onclick="goToSlide(2)"><span>ICollection&lt;T&gt;</span><span class="toc-badge">03</span></button><button class="toc-item" data-slide="3" onclick="goToSlide(3)"><span>IList&lt;T&gt;</span><span class="toc-badge">04</span></button><button class="toc-item" data-slide="4" onclick="goToSlide(4)"><span>IDictionary&lt;TKey, TValue&gt;</span><span class="toc-badge">05</span></button><button class="toc-item" data-slide="5" onclick="goToSlide(5)"><span>ISet&lt;T&gt;</span><span class="toc-badge">06</span></button></div><div class="toc-group"><div class="toc-group-title">3. Sorting & Comparison</div><button class="toc-item" data-slide="6" onclick="goToSlide(6)"><span>IComparable&lt;T&gt;</span><span class="toc-badge">07</span></button><button class="toc-item" data-slide="7" onclick="goToSlide(7)"><span>IComparer&lt;T&gt;</span><span class="toc-badge">08</span></button></div><div class="toc-group"><div class="toc-group-title">4. Cheat Sheet</div>
+<button class="toc-item" data-slide="8" onclick="goToSlide(8)"><span>Master Comparison Matrix</span><span class="toc-badge">09</span></button>
+</div>
+    </div>
+
+    <div class="sidebar-footer">
+      <span id="slideCounter">Slide 1 / 9</span>
+      <div class="nav-btns">
+        <button class="nav-btn" onclick="prevSlide()" title="Previous (Left/Up Arrow)">← Prev</button>
+        <button class="nav-btn" onclick="nextSlide()" title="Next (Right/Down Arrow)">Next →</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-stage">
+    
+    <section class="slide-container active" id="slide-0">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">C# Collection & Comparison Interface Hierarchy</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <rect x="130" y="10" width="160" height="32" rx="6" fill="#1e293b"/>
+          <text x="210" y="30" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#ffffff">IEnumerable&lt;T&gt;</text>
+          
+          <line x1="210" y1="42" x2="210" y2="62" stroke="#64748b" stroke-width="1.6"/>
+          <polygon points="206,46 214,46 210,40" fill="#64748b"/>
+
+          <rect x="130" y="62" width="160" height="32" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="210" y="82" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">ICollection&lt;T&gt;</text>
+
+          <path d="M210 94 L210 112 M68 112 L345 112 M68 112 L68 128 M200 112 L200 128 M345 112 L345 128" stroke="#64748b" stroke-width="1.5" fill="none"/>
+
+          <rect x="14" y="128" width="108" height="44" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+          <text x="68" y="146" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#166534">IList&lt;T&gt;</text>
+          <text x="68" y="162" text-anchor="middle" font-size="9" fill="#14532d">List&lt;T&gt;, T[]</text>
+
+          <rect x="142" y="128" width="116" height="44" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+          <text x="200" y="146" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#92400e">ISet&lt;T&gt;</text>
+          <text x="200" y="162" text-anchor="middle" font-size="9" fill="#78350f">HashSet, SortedSet</text>
+
+          <rect x="276" y="128" width="130" height="44" rx="5" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.4"/>
+          <text x="341" y="146" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#5b21b6">IDictionary&lt;K,V&gt;</text>
+          <text x="341" y="162" text-anchor="middle" font-size="9" fill="#4c1d95">Dictionary, Sorted*</text>
+
+          <line x1="14" y1="186" x2="406" y2="186" stroke="#e2e8f0" stroke-width="1.2"/>
+          <rect x="14" y="196" width="190" height="42" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="109" y="214" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#0f172a">IComparable&lt;T&gt;</text>
+          <text x="109" y="229" text-anchor="middle" font-size="9.5" fill="#475569">Default sort inside class</text>
+
+          <rect x="216" y="196" width="190" height="42" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="311" y="214" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#0f172a">IComparer&lt;T&gt;</text>
+          <text x="311" y="229" text-anchor="middle" font-size="9.5" fill="#475569">External custom sort rule</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Each lower level inherits everything above it: <code>IList&lt;T&gt;</code> includes all members from <code>ICollection&lt;T&gt;</code> and <code>IEnumerable&lt;T&gt;</code>. Below the line sit the two sorting interfaces.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">1. Foundations</span>
+              <span class="namespace-pill">System / System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">Collection Interfaces & Hierarchy</h2>
+            <p class="slide-overview">Collection interfaces are contracts that define what actions a collection supports—such as looping, counting, indexing, or preventing duplicates—without tying your code to a specific class like List<T> or HashSet<T>.</p>
+          </div>
+
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Flexible Methods:</strong> A method taking <code>IEnumerable&lt;T&gt;</code> accepts arrays, lists, sets, and LINQ queries without rewriting code.</li><li><strong>Clear Intent:</strong> Choosing <code>IReadOnlyList&lt;T&gt;</code> or <code>IEnumerable&lt;T&gt;</code> signals callers should only read data, not modify it.</li><li><strong>Easy Swapping:</strong> You can switch from <code>List&lt;T&gt;</code> to <code>HashSet&lt;T&gt;</code> internally without breaking callers.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Missing Specialized Methods:</strong> Interfaces expose shared capabilities only—for example, <code>IList&lt;T&gt;</code> does not have <code>Sort()</code> or <code>AddRange()</code>.</li><li><strong>Accidental Re-Iteration:</strong> Accepting <code>IEnumerable&lt;T&gt;</code> doesn't tell you whether the data is already in memory or a live database query.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Method Parameters:</strong> Accept the least demanding interface you need (<code>IEnumerable&lt;T&gt;</code> for looping, <code>ICollection&lt;T&gt;</code> if you need <code>Count</code>).</li><li>• <strong>Return Types:</strong> Return concrete types like <code>List&lt;T&gt;</code> or read-only interfaces like <code>IReadOnlyList&lt;T&gt;</code>.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key Members:</strong>
+            <span class="api-code">IEnumerable&lt;T&gt;</span><span class="api-code">ICollection&lt;T&gt;</span><span class="api-code">IList&lt;T&gt;</span><span class="api-code">IDictionary&lt;K,V&gt;</span><span class="api-code">ISet&lt;T&gt;</span><span class="api-code">IComparable&lt;T&gt;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-1">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">How foreach Drives IEnumerator<T> Step-by-Step</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="14" y="20" font-size="11" font-weight="700" fill="#1e293b">1. Call collection.GetEnumerator() → Cursor starts BEFORE index [0]</text>
+          
+          <g transform="translate(14, 34)">
+            <rect x="0" y="18" width="64" height="36" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3 2"/>
+            <text x="32" y="40" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">Start (-1)</text>
+
+            <rect x="78" y="18" width="68" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="112" y="40" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">"A"</text>
+
+            <rect x="160" y="18" width="68" height="36" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="194" y="40" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#166534">"B"</text>
+            <text x="194" y="10" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Current</text>
+
+            <rect x="242" y="18" width="68" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="276" y="40" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">"C"</text>
+
+            <rect x="324" y="18" width="68" height="36" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+            <text x="358" y="40" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">End (false)</text>
+
+            <path d="M64 36 L76 36" stroke="#2563eb" stroke-width="1.5"/>
+            <path d="M146 36 L158 36" stroke="#16a34a" stroke-width="1.8"/>
+            <path d="M228 36 L240 36" stroke="#64748b" stroke-width="1.5"/>
+            <path d="M310 36 L322 36" stroke="#ef4444" stroke-width="1.5"/>
+          </g>
+
+          <rect x="14" y="106" width="392" height="64" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="210" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">What foreach Actually Compiles Into:</text>
+          <text x="210" y="143" text-anchor="middle" font-family="monospace" font-size="10" fill="#0f172a">using var e = items.GetEnumerator();</text>
+          <text x="210" y="159" text-anchor="middle" font-family="monospace" font-size="10" fill="#1e40af">while (e.MoveNext()) { var item = e.Current; ... }</text>
+
+          <rect x="14" y="182" width="392" height="54" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="210" y="201" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">yield return Shortcut</text>
+          <text x="210" y="218" text-anchor="middle" font-size="10" fill="#78350f">Writing <tspan font-family="monospace" font-weight="700">yield return x;</tspan> builds a lazy IEnumerable&lt;T&gt; state machine automatically!</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            <code>foreach</code> calls <code>MoveNext()</code> to advance the cursor one step and reads <code>Current</code>. When the cursor passes the last item, <code>MoveNext()</code> returns <code>false</code> and the loop stops.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">2. Core Collection Contracts</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">IEnumerable&lt;T&gt; & IEnumerator&lt;T&gt;</h2>
+            <p class="slide-overview">IEnumerable<T> is the root interface for all collections that can be looped over with foreach. It exposes a single method, GetEnumerator(), which returns an IEnumerator<T> cursor that steps through elements one by one.</p>
+          </div>
+
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Powers foreach & LINQ:</strong> Every LINQ method (<code>Where</code>, <code>Select</code>, <code>OrderBy</code>) works on any <code>IEnumerable&lt;T&gt;</code>.</li><li><strong>Lazy / Streaming Execution:</strong> Processes items one by one without loading millions of rows into memory at once.</li><li><strong>Read-Only Contract:</strong> Callers can read items in a loop, but cannot add, remove, or overwrite elements.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>No Count or Index Access:</strong> Cannot check <code>items.Count</code> or <code>items[0]</code> without enumerating.</li><li><strong>No Modification During Loop:</strong> Adding or removing items while looping throws <code>InvalidOperationException</code>.</li><li><strong>Multiple Enumeration Trap:</strong> Looping over a lazy LINQ query twice runs the underlying query/database call twice.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Read-Only Iteration:</strong> Use as a parameter type whenever a method only needs to loop over items once.</li><li>• <strong>Custom Iterators:</strong> Implement <code>IEnumerable&lt;T&gt;</code> (or use <code>yield return</code>) so your custom collection supports <code>foreach</code>.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key Members:</strong>
+            <span class="api-code">GetEnumerator()</span><span class="api-code">MoveNext()</span><span class="api-code">Current</span><span class="api-code">Reset()</span><span class="api-code">yield return</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-2">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">ICollection<T> Extends IEnumerable<T> with Count & Mutations</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <rect x="14" y="14" width="392" height="44" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+          <text x="210" y="33" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#475569">Inherits IEnumerable&lt;T&gt; → foreach / GetEnumerator()</text>
+          <text x="210" y="48" text-anchor="middle" font-size="9.5" fill="#64748b">Everything IEnumerable&lt;T&gt; can do, plus the capabilities below:</text>
+
+          <path d="M210 58 L210 76" stroke="#2563eb" stroke-width="1.8"/>
+          <polygon points="206,73 214,73 210,80" fill="#2563eb"/>
+
+          <rect x="14" y="82" width="392" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="210" y="102" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">ICollection&lt;T&gt; Added Members</text>
+          
+          <text x="32" y="124" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">• Count</text>
+          <text x="135" y="124" font-size="10" fill="#334155">Gets total item count in O(1)</text>
+
+          <text x="32" y="142" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">• Add(T) / Remove(T)</text>
+          <text x="175" y="142" font-size="10" fill="#334155">Adds or deletes a specific item</text>
+
+          <text x="32" y="160" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">• Contains(T) / Clear()</text>
+          <text x="195" y="160" font-size="10" fill="#334155">Checks membership or empties all</text>
+
+          <rect x="14" y="186" width="392" height="50" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="210" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Fixed-Size Array Trap (IsReadOnly == true)</text>
+          <text x="210" y="221" text-anchor="middle" font-size="10" fill="#7f1d1d">T[] implements ICollection&lt;T&gt;, but calling Add() or Remove() throws NotSupportedException!</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            <code>ICollection&lt;T&gt;</code> sits right above <code>IList&lt;T&gt;</code> and <code>ISet&lt;T&gt;</code>. It gives you <code>Count</code> and unordered <code>Add</code>/<code>Remove</code> without requiring numeric index positions.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">2. Core Collection Contracts</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">ICollection&lt;T&gt;</h2>
+            <p class="slide-overview">ICollection<T> extends IEnumerable<T> by adding size awareness (Count) and basic collection mutations: Add, Remove, Clear, and Contains.</p>
+          </div>
+
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>O(1) Count Property:</strong> Lets you check <code>items.Count</code> immediately without looping through the collection.</li><li><strong>Broad Compatibility:</strong> Implemented by <code>List&lt;T&gt;</code>, <code>HashSet&lt;T&gt;</code>, <code>SortedSet&lt;T&gt;</code>, <code>LinkedList&lt;T&gt;</code>, and <code>Dictionary&lt;K,V&gt;</code>.</li><li><strong>Add & Remove Support:</strong> Allows adding or removing items when position index does not matter.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>No Index Access:</strong> Cannot access <code>items[i]</code>—use <code>IList&lt;T&gt;</code> if you need positions.</li><li><strong>Read-Only Implementations:</strong> Arrays (<code>T[]</code>) and read-only wrappers set <code>IsReadOnly = true</code> and throw on <code>Add()</code>/<code>Remove()</code>.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Need Count or Add/Remove Without Indexing:</strong> Use when a method needs to know how many items exist or append/remove items regardless of whether the caller passes a <code>List&lt;T&gt;</code> or a <code>HashSet&lt;T&gt;</code>.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key Members:</strong>
+            <span class="api-code">Count</span><span class="api-code">IsReadOnly</span><span class="api-code">Add(T)</span><span class="api-code">Remove(T)</span><span class="api-code">Contains(T)</span><span class="api-code">Clear()</span><span class="api-code">CopyTo(arr, idx)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-3">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">IList<T> Adds Positional Index Access [0..n-1]</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <rect x="14" y="14" width="392" height="44" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+          <text x="210" y="33" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#475569">Inherits ICollection&lt;T&gt; → Count, Add, Remove, foreach</text>
+          <text x="210" y="48" text-anchor="middle" font-size="9.5" fill="#64748b">Everything ICollection&lt;T&gt; can do, plus positional index access:</text>
+
+          <path d="M210 58 L210 76" stroke="#2563eb" stroke-width="1.8"/>
+          <polygon points="206,73 214,73 210,80" fill="#2563eb"/>
+
+          <rect x="14" y="82" width="392" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="210" y="102" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">IList&lt;T&gt; Added Members</text>
+          
+          <text x="32" y="124" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">• this[int index]</text>
+          <text x="175" y="124" font-size="10" fill="#334155">Gets or sets item at index [i]</text>
+
+          <text x="32" y="142" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">• IndexOf(T item)</text>
+          <text x="175" y="142" font-size="10" fill="#334155">Finds index of first match (-1 if none)</text>
+
+          <text x="32" y="160" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">• Insert / RemoveAt</text>
+          <text x="175" y="160" font-size="10" fill="#334155">Inserts or deletes at exact index [i]</text>
+
+          <rect x="14" y="186" width="392" height="50" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="210" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Who Implements IList&lt;T&gt;?</text>
+          <text x="210" y="221" text-anchor="middle" font-size="10" fill="#78350f">Yes: List&lt;T&gt;, T[], ObservableCollection&lt;T&gt;  |  No: HashSet&lt;T&gt;, LinkedList&lt;T&gt;</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            <code>IList&lt;T&gt;</code> guarantees every item has a zero-based integer index <code>[0..Count-1]</code>, letting you read, overwrite, insert, or remove at any position.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">2. Core Collection Contracts</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">IList&lt;T&gt;</h2>
+            <p class="slide-overview">IList<T> extends ICollection<T> by adding positional index access (items[i]) and index-based editing: IndexOf, Insert(index, item), and RemoveAt(index).</p>
+          </div>
+
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Direct Index Lookup:</strong> Read or replace any slot via <code>items[i]</code>.</li><li><strong>Positional Editing:</strong> Insert or delete at exact positions with <code>Insert(i, x)</code> and <code>RemoveAt(i)</code>.</li><li><strong>Reverse Looping:</strong> Supports <code>for (int i = list.Count - 1; i &gt;= 0; i--)</code> to safely remove items while looping.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Excludes Non-Indexed Collections:</strong> A method taking <code>IList&lt;T&gt;</code> cannot accept <code>HashSet&lt;T&gt;</code>, <code>Queue&lt;T&gt;</code>, or <code>LinkedList&lt;T&gt;</code>.</li><li><strong>Fixed-Size Array Caveat:</strong> <code>T[]</code> implements <code>IList&lt;T&gt;</code>, so <code>arr[i]</code> works, but <code>Insert()</code> and <code>RemoveAt()</code> throw <code>NotSupportedException</code>.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Order & Position Matter:</strong> Use when your algorithm needs random index access <code>items[i]</code>, swaps elements by index, or inserts/removes at specific positions.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key Members:</strong>
+            <span class="api-code">this[int index]</span><span class="api-code">IndexOf(T item)</span><span class="api-code">Insert(int idx, T item)</span><span class="api-code">RemoveAt(int idx)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-4">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Key-Value Mapping Contract</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <rect x="14" y="14" width="392" height="44" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+          <text x="210" y="33" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#475569">Inherits ICollection&lt;KeyValuePair&lt;K, V&gt;&gt;</text>
+          <text x="210" y="48" text-anchor="middle" font-size="9.5" fill="#64748b">Stores unique Keys mapped to Values, plus key-based operations:</text>
+
+          <path d="M210 58 L210 76" stroke="#2563eb" stroke-width="1.8"/>
+          <polygon points="206,73 214,73 210,80" fill="#2563eb"/>
+
+          <rect x="14" y="82" width="392" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="210" y="102" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">IDictionary&lt;TKey, TValue&gt; Added Members</text>
+          
+          <text x="32" y="124" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">• this[TKey key]</text>
+          <text x="195" y="124" font-size="10" fill="#334155">Gets or sets value by unique key</text>
+
+          <text x="32" y="142" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">• TryGetValue / ContainsKey</text>
+          <text x="220" y="142" font-size="10" fill="#334155">Safe lookup &amp; key check</text>
+
+          <text x="32" y="160" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">• Keys / Values / Add / Remove</text>
+          <text x="235" y="160" font-size="10" fill="#334155">Key/value views &amp; edits</text>
+
+          <rect x="14" y="186" width="392" height="50" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="210" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Implemented By</text>
+          <text x="210" y="221" text-anchor="middle" font-size="10" fill="#78350f">Dictionary&lt;K, V&gt;, SortedDictionary&lt;K, V&gt;, SortedList&lt;K, V&gt;</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            <code>IDictionary&lt;TKey, TValue&gt;</code> separates a map into two collections—unique <code>Keys</code> and paired <code>Values</code>—while enumerating as <code>KeyValuePair&lt;TKey, TValue&gt;</code> items.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">2. Core Collection Contracts</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">IDictionary&lt;TKey, TValue&gt;</h2>
+            <p class="slide-overview">IDictionary<TKey, TValue> is the contract for collections that map unique keys to values. It treats each entry as a KeyValuePair<TKey, TValue> and provides key-based lookup, insertion, and removal.</p>
+          </div>
+
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Decouples Map Implementation:</strong> Code accepting <code>IDictionary&lt;K, V&gt;</code> works identically with <code>Dictionary</code>, <code>SortedDictionary</code>, and <code>SortedList</code>.</li><li><strong>Safe Lookup Method:</strong> <code>TryGetValue(key, out val)</code> checks and reads in one step without throwing.</li><li><strong>Separate Key/Value Views:</strong> Exposes <code>Keys</code> and <code>Values</code> collections directly.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Indexer Throws on Missing Key:</strong> <code>dict[missing]</code> throws <code>KeyNotFoundException</code>.</li><li><strong>Add Throws on Duplicate Key:</strong> <code>Add(existingKey, val)</code> throws <code>ArgumentException</code> (use <code>dict[k] = v</code> to overwrite).</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Key-Value Lookup Contracts:</strong> Use when writing methods or services that look up settings, caches, or entities by unique key without caring whether the map is hash-based or sorted.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key Members:</strong>
+            <span class="api-code">this[TKey key]</span><span class="api-code">TryGetValue(k, out v)</span><span class="api-code">ContainsKey(k)</span><span class="api-code">Add(k, v)</span><span class="api-code">Remove(k)</span><span class="api-code">Keys / Values</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-5">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">ISet<T> Uniqueness & Set Algebra Contract</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <rect x="14" y="14" width="392" height="44" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+          <text x="210" y="33" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#475569">Inherits ICollection&lt;T&gt; → Count, Remove, Contains, foreach</text>
+          <text x="210" y="48" text-anchor="middle" font-size="9.5" fill="#64748b">Everything ICollection&lt;T&gt; can do, plus uniqueness &amp; set math:</text>
+
+          <path d="M210 58 L210 76" stroke="#2563eb" stroke-width="1.8"/>
+          <polygon points="206,73 214,73 210,80" fill="#2563eb"/>
+
+          <rect x="14" y="82" width="392" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="210" y="102" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">ISet&lt;T&gt; Added Members</text>
+          
+          <text x="32" y="124" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">• bool Add(T item)</text>
+          <text x="195" y="124" font-size="10" fill="#334155">Returns false if duplicate (no throw)</text>
+
+          <text x="32" y="142" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">• Union / Intersect / Except</text>
+          <text x="225" y="142" font-size="10" fill="#334155">Modifies set in-place</text>
+
+          <text x="32" y="160" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">• IsSubsetOf / Overlaps</text>
+          <text x="215" y="160" font-size="10" fill="#334155">Checks set relationships</text>
+
+          <rect x="14" y="186" width="392" height="50" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="210" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Implemented By</text>
+          <text x="210" y="221" text-anchor="middle" font-size="10" fill="#78350f">HashSet&lt;T&gt; (unordered O(1))  •  SortedSet&lt;T&gt; (sorted O(log n))</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Unlike <code>ICollection&lt;T&gt;.Add()</code> which returns <code>void</code>, <code>ISet&lt;T&gt;.Add()</code> returns a <code>bool</code> telling you whether the item was unique and inserted.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">2. Core Collection Contracts</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">ISet&lt;T&gt;</h2>
+            <p class="slide-overview">ISet<T> extends ICollection<T> to represent a collection that forbids duplicate elements and adds mathematical set operations (Union, Intersection, Difference, Subset/Superset checks).</p>
+          </div>
+
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Uniqueness Guarantee:</strong> Any <code>ISet&lt;T&gt;</code> parameter guarantees zero duplicate elements.</li><li><strong>Works With Any IEnumerable<T>:</strong> Set methods like <code>UnionWith(other)</code> or <code>Overlaps(other)</code> accept a plain <code>List&lt;T&gt;</code> or array as <code>other</code>.</li><li><strong>Supports HashSet & SortedSet:</strong> Works for both unordered <code>HashSet&lt;T&gt;</code> and sorted <code>SortedSet&lt;T&gt;</code>.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>In-Place Mutation:</strong> <code>UnionWith</code>, <code>IntersectWith</code>, and <code>ExceptWith</code> modify the target set instead of returning a new set.</li><li><strong>No Index Access:</strong> Cannot access elements by position <code>set[i]</code>.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Unique Collections & Set Comparisons:</strong> Tag systems, user permissions, deduplication helpers, or comparing two datasets.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key Members:</strong>
+            <span class="api-code">bool Add(T)</span><span class="api-code">UnionWith()</span><span class="api-code">IntersectWith()</span><span class="api-code">ExceptWith()</span><span class="api-code">IsSubsetOf()</span><span class="api-code">Overlaps()</span><span class="api-code">SetEquals()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-6">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">How a.CompareTo(b) Orders Two Objects</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="210" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">int result = a.CompareTo(b);</text>
+
+          <!-- Number line -->
+          <line x1="30" y1="86" x2="390" y2="86" stroke="#64748b" stroke-width="2.2"/>
+          <circle cx="210" cy="86" r="6" fill="#2563eb"/>
+
+          <!-- Left Box (< 0) -->
+          <rect x="14" y="38" width="122" height="36" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="75" y="54" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#166534">Return &lt; 0 (-1)</text>
+          <text x="75" y="68" text-anchor="middle" font-size="9.5" fill="#14532d">a comes BEFORE b</text>
+
+          <!-- Center Box (0) -->
+          <rect x="150" y="38" width="120" height="36" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="210" y="54" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#1e3a8a">Return 0</text>
+          <text x="210" y="68" text-anchor="middle" font-size="9.5" fill="#1e40af">Same sort position</text>
+
+          <!-- Right Box (> 0) -->
+          <rect x="284" y="38" width="122" height="36" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="345" y="54" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#92400e">Return &gt; 0 (+1)</text>
+          <text x="345" y="68" text-anchor="middle" font-size="9.5" fill="#78350f">a comes AFTER b</text>
+
+          <!-- Code Example Box -->
+          <rect x="14" y="108" width="392" height="126" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="24" y="128" font-size="10.5" font-weight="700" fill="#0f172a">Example: Default Sort Student by Grade (Ascending)</text>
+          <text x="24" y="148" font-family="monospace" font-size="10" fill="#1e3a8a">class Student : IComparable&lt;Student&gt; {</text>
+          <text x="36" y="165" font-family="monospace" font-size="10" fill="#0f172a">public int CompareTo(Student? other) {</text>
+          <text x="48" y="182" font-family="monospace" font-size="10" fill="#166534">if (other is null) return 1;</text>
+          <text x="48" y="199" font-family="monospace" font-size="10" fill="#2563eb">return this.Grade.CompareTo(other.Grade);</text>
+          <text x="36" y="216" font-family="monospace" font-size="10" fill="#0f172a">}</text>
+          <text x="24" y="230" font-family="monospace" font-size="10" fill="#1e3a8a">}</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            When <code>a.CompareTo(b)</code> returns a negative number, <code>a</code> is placed before <code>b</code>; zero means equal order; positive places <code>a</code> after <code>b</code>.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">3. Sorting & Comparison</span>
+              <span class="namespace-pill">System</span>
+            </div>
+            <h2 class="slide-title">IComparable&lt;T&gt;</h2>
+            <p class="slide-overview">IComparable<T> defines the default (natural) sort order inside a class or struct itself. By implementing int CompareTo(T? other), your objects know how to sort themselves automatically in List.Sort(), Array.Sort(), and SortedSet<T>.</p>
+          </div>
+
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Zero-Config Sorting:</strong> Calling <code>students.Sort()</code> or adding to <code>SortedSet&lt;Student&gt;</code> works automatically without passing extra comparers.</li><li><strong>Simple Delegation:</strong> You can delegate directly to built-in types like <code>this.Id.CompareTo(other.Id)</code>.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Only One Default Order:</strong> A class can only have one <code>CompareTo</code> implementation (e.g., either by Name OR by Grade, not both).</li><li><strong>Requires Modifying the Class:</strong> Cannot be added to third-party or built-in classes you don't own.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Natural Primary Sort Order:</strong> Implement inside your own domain classes (e.g., sorting <code>Product</code> by Price, <code>Version</code> by number, or <code>Task</code> by DueDate).</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key Members:</strong>
+            <span class="api-code">IComparable&lt;T&gt;</span><span class="api-code">int CompareTo(T? other)</span><span class="api-code">list.Sort()</span><span class="api-code">Array.Sort()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-7">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">External Sort Strategies Passed Into Sort()</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <rect x="135" y="14" width="150" height="40" rx="6" fill="#1e293b"/>
+          <text x="210" y="32" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">List&lt;Student&gt;</text>
+          <text x="210" y="46" text-anchor="middle" font-size="9.5" fill="#cbd5e1">Unmodified data class</text>
+
+          <path d="M165 54 L95 86" stroke="#2563eb" stroke-width="1.6"/>
+          <path d="M255 54 L325 86" stroke="#16a34a" stroke-width="1.6"/>
+
+          <!-- Comparer 1 -->
+          <rect x="14" y="88" width="186" height="78" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="107" y="107" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">SortByName : IComparer&lt;T&gt;</text>
+          <text x="107" y="126" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#0f172a">Compare(x, y) =&gt;</text>
+          <text x="107" y="141" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#1e40af">x.Name.CompareTo(y.Name)</text>
+          <text x="107" y="157" text-anchor="middle" font-size="9" fill="#475569">A → Z alphabetical</text>
+
+          <!-- Comparer 2 -->
+          <rect x="220" y="88" width="186" height="78" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="313" y="107" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">SortByAgeDesc : IComparer&lt;T&gt;</text>
+          <text x="313" y="126" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#0f172a">Compare(x, y) =&gt;</text>
+          <text x="313" y="141" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#15803d">y.Age.CompareTo(x.Age)</text>
+          <text x="313" y="157" text-anchor="middle" font-size="9" fill="#475569">Oldest → Youngest</text>
+
+          <!-- Lambda Shortcut -->
+          <rect x="14" y="178" width="392" height="58" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="210" y="197" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Quick Inline Shortcut (No Extra Class Needed)</text>
+          <text x="210" y="216" text-anchor="middle" font-family="monospace" font-size="10" fill="#78350f">var cmp = Comparer&lt;Student&gt;.Create((x, y) =&gt; y.Grade.CompareTo(x.Grade));</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Instead of editing <code>Student</code>, you pass an external <code>IComparer&lt;Student&gt;</code> into <code>list.Sort(comparer)</code>, <code>SortedSet&lt;T&gt;(comparer)</code>, or <code>PriorityQueue</code>.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">3. Sorting & Comparison</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">IComparer&lt;T&gt;</h2>
+            <p class="slide-overview">IComparer<T> defines an external, custom sorting rule in a separate class (or lambda) by implementing int Compare(T? x, T? y). Use it when you need multiple ways to sort the same class or cannot edit the class.</p>
+          </div>
+
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Unlimited Sort Rules:</strong> Create as many sort orders as you want (by Name, by Age, by Price Desc) for the same class.</li><li><strong>Works on Any Class:</strong> Sort third-party library classes or built-in types without modifying their source code.</li><li><strong>Quick Lambda Factory:</strong> <code>Comparer&lt;T&gt;.Create((x, y) =&gt; ...)</code> builds an <code>IComparer&lt;T&gt;</code> in one line.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Must Pass Explicitly:</strong> Callers have to pass the comparer instance into <code>Sort(comparer)</code> or collection constructors.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Multiple Sort Options or External Types:</strong> UI table column sorting (Name, Date, Price), Max-Heap reverse comparers, or case-insensitive string sorting (<code>StringComparer.OrdinalIgnoreCase</code>).</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key Members:</strong>
+            <span class="api-code">IComparer&lt;T&gt;</span><span class="api-code">int Compare(T? x, T? y)</span><span class="api-code">Comparer&lt;T&gt;.Create()</span><span class="api-code">Comparer&lt;T&gt;.Default</span><span class="api-code">StringComparer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="slide-container matrix-slide" id="slide-8">
+  <div class="slide-header-block" style="border-bottom: 1px solid var(--border); padding-bottom: 14px;">
+    <div class="header-meta-row">
+      <span class="slide-category">4. Master Cheat Sheet</span>
+      <span class="namespace-pill">Quick Comparison Matrix</span>
+    </div>
+    <h2 class="slide-title">All C# Collection &amp; Comparison Interfaces at a Glance</h2>
+    <p class="slide-overview">Side-by-side comparison of inheritance, key members, implementing classes, core purpose, and when to choose each interface.</p>
+  </div>
+  <div class="table-scroll">
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>Interface</th>
+          <th>Inherits From</th>
+          <th>Key Members</th>
+          <th>Implemented By</th>
+          <th>Core Role</th>
+          <th>When to Choose</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+    <tr>
+      <td class="col-ds">IEnumerable&lt;T&gt;</td>
+      <td class="col-mono">None (Root)</td>
+      <td class="col-mono">GetEnumerator(), MoveNext(), Current</td>
+      <td>All collections & LINQ</td>
+      <td>Read-only forward looping</td>
+      <td>Looping over items once (foreach)</td>
+    </tr>
+    <tr>
+      <td class="col-ds">ICollection&lt;T&gt;</td>
+      <td class="col-mono">IEnumerable&lt;T&gt;</td>
+      <td class="col-mono">Count, Add(T), Remove(T), Contains(T), Clear()</td>
+      <td>List, HashSet, LinkedList, Dict</td>
+      <td>O(1) Count + unordered add/remove</td>
+      <td>Need Count or add/remove without index</td>
+    </tr>
+    <tr>
+      <td class="col-ds">IList&lt;T&gt;</td>
+      <td class="col-mono">ICollection&lt;T&gt;</td>
+      <td class="col-mono">this[i], IndexOf(T), Insert(i, T), RemoveAt(i)</td>
+      <td>List&lt;T&gt;, T[], ObservableCollection</td>
+      <td>Positional index access & edits</td>
+      <td>Order and index position matter</td>
+    </tr>
+    <tr>
+      <td class="col-ds">IDictionary&lt;K, V&gt;</td>
+      <td class="col-mono">ICollection&lt;KVP&gt;</td>
+      <td class="col-mono">this[k], TryGetValue, ContainsKey, Keys, Values</td>
+      <td>Dictionary, SortedDictionary, SortedList</td>
+      <td>Unique key-to-value mapping</td>
+      <td>Looking up values by unique key</td>
+    </tr>
+    <tr>
+      <td class="col-ds">ISet&lt;T&gt;</td>
+      <td class="col-mono">ICollection&lt;T&gt;</td>
+      <td class="col-mono">bool Add(T), UnionWith, IntersectWith, ExceptWith</td>
+      <td>HashSet&lt;T&gt;, SortedSet&lt;T&gt;</td>
+      <td>Zero duplicates + set math</td>
+      <td>Deduplication and comparing sets</td>
+    </tr>
+    <tr>
+      <td class="col-ds">IComparable&lt;T&gt;</td>
+      <td class="col-mono">None</td>
+      <td class="col-mono">int CompareTo(T? other)</td>
+      <td>int, string, DateTime, custom classes</td>
+      <td>Single default sort inside class</td>
+      <td>Natural primary sort order of your class</td>
+    </tr>
+    <tr>
+      <td class="col-ds">IComparer&lt;T&gt;</td>
+      <td class="col-mono">None</td>
+      <td class="col-mono">int Compare(T? x, T? y)</td>
+      <td>Separate comparer classes / lambdas</td>
+      <td>Multiple external sort rules</td>
+      <td>Custom sort orders or classes you don't own</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+  </main>
+
+<script>
+  let currentSlide = 0;
+  const totalSlides = 9;
+
+  function goToSlide(index) {
+    if (index < 0 || index >= totalSlides) return;
+    document.querySelectorAll('.slide-container').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.toc-item').forEach(el => el.classList.remove('active'));
+
+    const targetSlide = document.getElementById('slide-' + index);
+    const targetBtn = document.querySelector(`.toc-item[data-slide="${index}"]`);
+
+    if (targetSlide) targetSlide.classList.add('active');
+    if (targetBtn) {
+      targetBtn.classList.add('active');
+      targetBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    currentSlide = index;
+    document.getElementById('slideCounter').textContent = `Slide ${index + 1} / ${totalSlides}`;
+    document.querySelector('.main-stage').scrollTop = 0;
+  }
+
+  function nextSlide() {
+    goToSlide((currentSlide + 1) % totalSlides);
+  }
+
+  function prevSlide() {
+    goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
+  }
+
+  function filterToc(query) {
+    const q = query.toLowerCase().trim();
+    document.querySelectorAll('.toc-group').forEach(group => {
+      let anyVisible = false;
+      group.querySelectorAll('.toc-item').forEach(btn => {
+        const match = btn.textContent.toLowerCase().includes(q);
+        btn.style.display = match ? 'flex' : 'none';
+        if (match) anyVisible = true;
+      });
+      group.style.display = anyVisible ? 'block' : 'none';
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (document.activeElement.id === 'tocSearch') return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      nextSlide();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      prevSlide();
+    }
+  });
+</script>
+
+</body>
+</html>

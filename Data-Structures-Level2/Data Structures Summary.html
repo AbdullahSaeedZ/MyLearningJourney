@@ -1,0 +1,3375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C# Data Structures — Complete Quick Reference</title>
+<style>
+  :root {
+    --bg-app: #f1f5f9;
+    --bg-sidebar: #ffffff;
+    --bg-card: #ffffff;
+    --bg-subtle: #f8fafc;
+    --border: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-light: #64748b;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --green-bg: #f0fdf4;
+    --green-border: #bbf7d0;
+    --green-text: #166534;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --red-text: #991b1b;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --amber-text: #92400e;
+    --mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--sans);
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sidebar {
+    width: 268px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100vh;
+  }
+
+  .sidebar-header {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-header h1 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+  }
+
+  .sidebar-header p {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  .search-box {
+    margin-top: 10px;
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-family: var(--sans);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    outline: none;
+  }
+
+  .search-box:focus {
+    border-color: var(--accent);
+    background: #ffffff;
+  }
+
+  .toc-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 10px;
+  }
+
+  .toc-group {
+    margin-bottom: 14px;
+  }
+
+  .toc-group-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    padding: 0 10px 5px;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 12.8px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.1s ease;
+    margin-bottom: 1px;
+  }
+
+  .toc-item:hover {
+    background: var(--bg-subtle);
+    color: var(--text-main);
+  }
+
+  .toc-item.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .toc-badge {
+    font-size: 10px;
+    font-family: var(--mono);
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: var(--text-light);
+  }
+
+  .toc-item.active .toc-badge {
+    background: #dbeafe;
+    color: var(--accent);
+  }
+
+  .sidebar-footer {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .nav-btn {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .nav-btn:hover {
+    background: #e2e8f0;
+  }
+
+  .main-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 20px 28px;
+  }
+
+  .slide-container {
+    max-width: 1320px;
+    width: 100%;
+    margin: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    padding: 24px 28px;
+    display: none;
+    flex-direction: column;
+  }
+
+  .slide-container.active {
+    display: flex;
+  }
+
+  .slide-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.25fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .visual-panel {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .panel-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-light);
+  }
+
+  .svg-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+  }
+
+  .diagram-walkthrough {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-main);
+    background: #ffffff;
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    border-radius: 0 6px 6px 0;
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .diagram-walkthrough code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+
+  .info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-content: space-between;
+  }
+
+  .slide-header-block {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+
+  .header-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .slide-category {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+
+  .namespace-pill {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  .slide-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+    font-family: var(--mono);
+  }
+
+  .slide-overview {
+    font-size: 13.8px;
+    line-height: 1.55;
+    color: var(--text-main);
+    margin-top: 6px;
+  }
+
+  .bigo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .bigo-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+
+  .bigo-op {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+  }
+
+  .bigo-val {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-top: 2px;
+  }
+
+  .bigo-note {
+    font-size: 10px;
+    color: var(--text-light);
+    margin-top: 1px;
+  }
+
+  .pros-cons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .pc-card {
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    height: 100%;
+  }
+
+  .pc-card.pros {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+  }
+
+  .pc-card.cons {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+  }
+
+  .pc-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .pc-card.pros .pc-title { color: var(--green-text); }
+  .pc-card.cons .pc-title { color: var(--red-text); }
+
+  .pc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12.8px;
+    line-height: 1.45;
+    color: var(--text-main);
+  }
+
+  .pc-list code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    background: rgba(255,255,255,0.75);
+    padding: 0 4px;
+    border-radius: 3px;
+  }
+
+  .choose-box {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+
+  .choose-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--amber-text);
+    margin-bottom: 5px;
+  }
+
+  .choose-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-main);
+  }
+
+  .choose-list code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    background: rgba(255,255,255,0.75);
+    padding: 0 4px;
+    border-radius: 3px;
+  }
+
+  .api-strip {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .api-strip strong {
+    color: var(--text-main);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .api-code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+
+  .matrix-slide {
+    gap: 16px;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.2px;
+    text-align: left;
+  }
+
+  .matrix-table th {
+    background: var(--bg-subtle);
+    color: var(--text-main);
+    font-weight: 700;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .matrix-table td {
+    padding: 7.5px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-main);
+  }
+
+  .matrix-table tr:nth-child(even) td {
+    background: #fafbfc;
+  }
+
+  .col-ds {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--accent) !important;
+    white-space: nowrap;
+  }
+
+  .col-mono {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>C# Data Structures</h1>
+      <p>Quick Reference &amp; Revision</p>
+      <input type="text" class="search-box" id="tocSearch" placeholder="Filter DS (e.g. Hash, Tree, List)..." oninput="filterToc(this.value)">
+    </div>
+
+    <div class="toc-scroll" id="tocContainer">
+      <div class="toc-group"><div class="toc-group-title">1. Foundations</div><button class="toc-item active" data-slide="0" onclick="goToSlide(0)"><span>Course Roadmap & Selection Guide</span><span class="toc-badge">01</span></button><button class="toc-item" data-slide="1" onclick="goToSlide(1)"><span>Boxing, Unboxing & Safe Casts</span><span class="toc-badge">02</span></button><button class="toc-item" data-slide="2" onclick="goToSlide(2)"><span>Equality in C# (==, Equals, ReferenceEquals)</span><span class="toc-badge">03</span></button></div><div class="toc-group"><div class="toc-group-title">2. Arrays & Linear</div><button class="toc-item" data-slide="3" onclick="goToSlide(3)"><span>Array (T[])</span><span class="toc-badge">04</span></button><button class="toc-item" data-slide="4" onclick="goToSlide(4)"><span>Jagged Arrays (T[][])</span><span class="toc-badge">05</span></button><button class="toc-item" data-slide="5" onclick="goToSlide(5)"><span>ArrayList & Non-Generic LINQ</span><span class="toc-badge">06</span></button><button class="toc-item" data-slide="6" onclick="goToSlide(6)"><span>List&lt;T&gt;</span><span class="toc-badge">07</span></button><button class="toc-item" data-slide="7" onclick="goToSlide(7)"><span>ObservableCollection&lt;T&gt;</span><span class="toc-badge">08</span></button><button class="toc-item" data-slide="8" onclick="goToSlide(8)"><span>LinkedList&lt;T&gt;</span><span class="toc-badge">09</span></button></div><div class="toc-group"><div class="toc-group-title">3. Restricted & Specialized</div><button class="toc-item" data-slide="9" onclick="goToSlide(9)"><span>Stack&lt;T&gt;</span><span class="toc-badge">10</span></button><button class="toc-item" data-slide="10" onclick="goToSlide(10)"><span>Queue&lt;T&gt;</span><span class="toc-badge">11</span></button><button class="toc-item" data-slide="11" onclick="goToSlide(11)"><span>BitArray</span><span class="toc-badge">12</span></button><button class="toc-item" data-slide="12" onclick="goToSlide(12)"><span>Tuples (Tuple vs. ValueTuple)</span><span class="toc-badge">13</span></button></div><div class="toc-group"><div class="toc-group-title">4. Hash & Sets</div><button class="toc-item" data-slide="13" onclick="goToSlide(13)"><span>Hashtable</span><span class="toc-badge">14</span></button><button class="toc-item" data-slide="14" onclick="goToSlide(14)"><span>Dictionary&lt;TKey, TValue&gt;</span><span class="toc-badge">15</span></button><button class="toc-item" data-slide="15" onclick="goToSlide(15)"><span>HashSet&lt;T&gt;</span><span class="toc-badge">16</span></button></div><div class="toc-group"><div class="toc-group-title">5. Sorted Collections</div><button class="toc-item" data-slide="16" onclick="goToSlide(16)"><span>SortedList&lt;TKey, TValue&gt;</span><span class="toc-badge">17</span></button><button class="toc-item" data-slide="17" onclick="goToSlide(17)"><span>SortedDictionary&lt;TKey, TValue&gt;</span><span class="toc-badge">18</span></button><button class="toc-item" data-slide="18" onclick="goToSlide(18)"><span>SortedSet&lt;T&gt;</span><span class="toc-badge">19</span></button></div><div class="toc-group"><div class="toc-group-title">6. Trees, Graphs & Heaps</div><button class="toc-item" data-slide="19" onclick="goToSlide(19)"><span>Tree Anatomy & General Tree</span><span class="toc-badge">20</span></button><button class="toc-item" data-slide="20" onclick="goToSlide(20)"><span>Binary Tree & BST Traversals</span><span class="toc-badge">21</span></button><button class="toc-item" data-slide="21" onclick="goToSlide(21)"><span>Graphs</span><span class="toc-badge">22</span></button><button class="toc-item" data-slide="22" onclick="goToSlide(22)"><span>Heap (Min-Heap & Max-Heap)</span><span class="toc-badge">23</span></button><button class="toc-item" data-slide="23" onclick="goToSlide(23)"><span>PriorityQueue&lt;TElement, TPriority&gt;</span><span class="toc-badge">24</span></button></div><div class="toc-group"><div class="toc-group-title">7. Cheat Sheet</div>
+<button class="toc-item" data-slide="24" onclick="goToSlide(24)"><span>Master Comparison Matrix</span><span class="toc-badge">25</span></button>
+</div>
+    </div>
+
+    <div class="sidebar-footer">
+      <span id="slideCounter">Slide 1 / 25</span>
+      <div class="nav-btns">
+        <button class="nav-btn" onclick="prevSlide()" title="Previous (Left/Up Arrow)">← Prev</button>
+        <button class="nav-btn" onclick="nextSlide()" title="Next (Right/Down Arrow)">Next →</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-stage">
+    
+    <section class="slide-container active" id="slide-0">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Data Structure Selection Map</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <rect x="135" y="10" width="150" height="32" rx="6" fill="#1e293b"/>
+          <text x="210" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">How Do You Access Data?</text>
+          <path d="M210 42 L210 58 M65 58 L355 58 M65 58 L65 72 M160 58 L160 72 M260 58 L260 72 M355 58 L355 72" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+          
+          <rect x="15" y="72" width="100" height="44" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+          <text x="65" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">By Index</text>
+          <text x="65" y="105" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#334155">T[] / List&lt;T&gt;</text>
+
+          <rect x="122" y="72" width="84" height="44" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
+          <text x="164" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">By Key / Unique</text>
+          <text x="164" y="105" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#334155">Dict / HashSet</text>
+
+          <rect x="214" y="72" width="90" height="44" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+          <text x="259" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">LIFO / FIFO</text>
+          <text x="259" y="105" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#334155">Stack / Queue</text>
+
+          <rect x="312" y="72" width="94" height="44" rx="5" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.3"/>
+          <text x="359" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">Always Sorted</text>
+          <text x="359" y="105" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#334155">SortedDict/Set</text>
+
+          <line x1="15" y1="132" x2="405" y2="132" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="210" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Specialized &amp; Non-Linear Structures</text>
+
+          <rect x="15" y="162" width="122" height="40" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="76" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Min/Max Priority</text>
+          <text x="76" y="193" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#2563eb">Heap / PriorityQueue</text>
+
+          <rect x="149" y="162" width="122" height="40" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="210" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Parent-Child</text>
+          <text x="210" y="193" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#2563eb">General / Binary Tree</text>
+
+          <rect x="283" y="162" width="122" height="40" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="344" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Many-to-Many</text>
+          <text x="344" y="193" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#2563eb">Graphs (List/Matrix)</text>
+
+          <rect x="15" y="212" width="390" height="36" rx="5" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="210" y="234" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">Default Rule: List&lt;T&gt; for lists, Dictionary&lt;K,V&gt; for key lookups, HashSet&lt;T&gt; for unique items.</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Follow your primary access need from the top: use <code>List&lt;T&gt;</code> for ordered sequences, <code>Dictionary</code> or <code>HashSet</code> for instant lookups, and trees or graphs for branching relationships.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">1. Foundations</span>
+              
+            </div>
+            <h2 class="slide-title">Course Roadmap & Selection Guide</h2>
+            <p class="slide-overview">Every data structure trades off how items are stored in memory, how fast you can find them, and whether order or duplicates are allowed. Pick the structure based on how you mainly access your data.</p>
+          </div>
+          
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Faster Lookups:</strong> Picking a hash or tree structure replaces slow linear scans with instant or logarithmic lookups.</li><li><strong>Cleaner Intent:</strong> Using Stack or Queue tells anyone reading your code the exact rules of the data.</li><li><strong>Built-in .NET Support:</strong> Generic collections handle resizing, hashing, and sorting automatically.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Over-Engineering:</strong> Using LinkedList or SortedDictionary when a simple List&lt;T&gt; is faster in practice.</li><li><strong>Mutable Keys:</strong> Changing a key's value after adding it to a Dictionary or HashSet breaks lookups.</li><li><strong>Legacy Collections:</strong> Older non-generic classes (ArrayList, Hashtable) cause boxing and runtime errors.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>General Rule:</strong> Start with <code>List&lt;T&gt;</code>, switch to <code>Dictionary</code> / <code>HashSet</code> when you need fast lookups or uniqueness, and use specialized structures only when their rules match your problem.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">List&lt;T&gt;</span><span class="api-code">Dictionary&lt;K,V&gt;</span><span class="api-code">HashSet&lt;T&gt;</span><span class="api-code">Stack&lt;T&gt;</span><span class="api-code">Queue&lt;T&gt;</span><span class="api-code">PriorityQueue&lt;E,P&gt;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-1">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Stack vs. Managed Heap Allocation</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <rect x="14" y="14" width="150" height="220" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+          <text x="89" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Thread Stack</text>
+          
+          <rect x="28" y="48" width="122" height="44" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="89" y="66" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#1e3a8a">int x = 42;</text>
+          <text x="89" y="82" text-anchor="middle" font-size="10" fill="#475569">Raw 4 bytes</text>
+
+          <rect x="28" y="114" width="122" height="44" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="89" y="132" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#92400e">object obj</text>
+          <text x="89" y="148" text-anchor="middle" font-size="10" fill="#475569">Ref Pointer (0x8A)</text>
+
+          <rect x="28" y="178" width="122" height="44" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="89" y="196" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#166534">int y = (int)obj</text>
+          <text x="89" y="212" text-anchor="middle" font-size="10" fill="#475569">Unboxed copy: 42</text>
+
+          <rect x="225" y="14" width="180" height="220" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+          <text x="315" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Managed Heap (GC)</text>
+
+          <rect x="242" y="74" width="146" height="96" rx="6" fill="#ffffff" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="315" y="93" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Boxed Object (0x8A)</text>
+          <line x1="242" y1="100" x2="388" y2="100" stroke="#fecaca"/>
+          <text x="315" y="116" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#64748b">TypeHeader + SyncBlock</text>
+          <rect x="262" y="126" width="106" height="32" rx="4" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="315" y="146" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">int: 42</text>
+
+          <path d="M150 70 C190 70, 200 135, 240 135" stroke="#d97706" stroke-width="1.8" fill="none"/>
+          <polygon points="236,131 243,135 236,139" fill="#d97706"/>
+          <text x="195" y="63" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">1. Box</text>
+
+          <path d="M240 155 C200 155, 190 200, 152 200" stroke="#16a34a" stroke-width="1.8" fill="none"/>
+          <polygon points="156,196 149,200 156,204" fill="#16a34a"/>
+          <text x="195" y="214" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">2. Unbox</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Step 1: Assigning <code>int x = 42</code> to <code>object obj</code> creates a new heap object and copies <code>42</code> inside. Step 2: Casting back checks the exact type and copies <code>42</code> onto the stack.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">1. Foundations</span>
+              
+            </div>
+            <h2 class="slide-title">Boxing, Unboxing & Safe Casts</h2>
+            <p class="slide-overview">Boxing wraps a stack value type (like int or struct) inside a new object on the heap so it can be stored as System.Object. Unboxing extracts that value back to the stack—it requires an exact type match or throws InvalidCastException.</p>
+          </div>
+          
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Unified Type System:</strong> Allows value types to be passed wherever <code>object</code> is required.</li><li><strong>Safe Pattern Matching:</strong> <code>if (obj is int n)</code> checks the type and unboxes safely without throwing an exception.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Extra Heap Allocations:</strong> Every boxed value allocates heap memory and adds Garbage Collection work.</li><li><strong>Exact Type Required on Unbox:</strong> <code>(long)(object)42</code> throws InvalidCastException—you must unbox to <code>int</code> first.</li><li><strong>Cannot Use 'as' Directly:</strong> <code>obj as int</code> does not compile; you must use nullable <code>obj as int?</code>.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Avoid in Loops:</strong> Never store value types inside <code>object</code> variables or non-generic collections like <code>ArrayList</code>.</li><li>• <strong>Safe Unpacking:</strong> Prefer <code>obj is int n</code> when inspecting unknown objects, and <code>Convert.ToInt32()</code> when converting between different types.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">object o = x;</span><span class="api-code">(int)o</span><span class="api-code">o is int val</span><span class="api-code">o as int?</span><span class="api-code">Convert.ToInt32()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-2">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Value Equality vs. Reference Equality</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <rect x="14" y="14" width="190" height="106" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+          <text x="109" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">1. Reference Equality</text>
+          <text x="109" y="52" text-anchor="middle" font-family="monospace" font-size="10" fill="#1e40af">ReferenceEquals(a, b)</text>
+          <text x="109" y="70" text-anchor="middle" font-size="10" fill="#334155">Checks if a and b point to the</text>
+          <text x="109" y="84" text-anchor="middle" font-size="10" fill="#334155">EXACT same object in memory.</text>
+          <text x="109" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">Default behavior for classes</text>
+
+          <rect x="216" y="14" width="190" height="106" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+          <text x="311" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">2. Value Equality</text>
+          <text x="311" y="49" text-anchor="middle" font-family="monospace" font-size="10" fill="#15803d">a.Equals(b)  /  a == b</text>
+          <text x="311" y="66" text-anchor="middle" font-size="9.5" fill="#334155">Default for classes: compares</text>
+          <text x="311" y="79" text-anchor="middle" font-size="9.5" fill="#334155">memory references (not data).</text>
+          <text x="311" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Override both to compare</text>
+          <text x="311" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">custom fields (e.g. Id).</text>
+
+          <rect x="14" y="132" width="392" height="104" rx="7" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="210" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">How to Implement Custom Object Equality Properly</text>
+          <text x="24" y="172" font-size="10" fill="#78350f">1. Implement <tspan font-weight="700">IEquatable&lt;T&gt;</tspan> and override <tspan font-weight="700">Equals(object)</tspan> to compare key fields.</text>
+          <text x="24" y="190" font-size="10" fill="#78350f">2. Always override <tspan font-weight="700">GetHashCode()</tspan> using the exact same fields.</text>
+          <text x="24" y="208" font-size="10" fill="#78350f">3. Optionally overload <tspan font-weight="700">==</tspan> and <tspan font-weight="700">!=</tspan> so operators match Equals().</text>
+          <text x="210" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Rule: If a.Equals(b) is true, a.GetHashCode() MUST equal b.GetHashCode().</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            <code>ReferenceEquals(a, b)</code> compares memory pointers, while <code>a.Equals(b)</code> and <code>==</code> compare content when overridden. Collections like <code>List.Contains</code>, <code>Dictionary</code>, and <code>HashSet</code> rely on <code>Equals</code> and <code>GetHashCode</code>.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">1. Foundations</span>
+              <span class="namespace-pill">System</span>
+            </div>
+            <h2 class="slide-title">Equality in C# (==, Equals, ReferenceEquals)</h2>
+            <p class="slide-overview">Equality decides whether two variables represent the same reference or the same data. C# provides three ways to compare objects, and custom classes default to comparing memory addresses unless you override Equals() and GetHashCode().</p>
+          </div>
+          
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>== Operator:</strong> Clean, readable syntax; overloaded for <code>string</code> and <code>record</code> to compare values.</li><li><strong>Equals() & IEquatable<T>:</strong> Used by all .NET collections (<code>Contains</code>, <code>Dictionary</code>, <code>HashSet</code>) and avoids boxing structs.</li><li><strong>ReferenceEquals():</strong> Guaranteed way to check if two variables point to the same heap instance, even if <code>==</code> is overloaded.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Class Default Trap:</strong> Two <code>new User { Id = 1 }</code> objects are NOT equal by default because classes compare references.</li><li><strong>Forgetting GetHashCode():</strong> Overriding <code>Equals()</code> without <code>GetHashCode()</code> breaks <code>Dictionary</code> and <code>HashSet</code> lookups.</li><li><strong>NullReferenceException:</strong> Calling <code>a.Equals(b)</code> crashes if <code>a</code> is null; use <code>Equals(a, b)</code> or <code>==</code> instead.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Value Objects / Entities:</strong> Override <code>Equals()</code> + <code>GetHashCode()</code> (or use a C# <code>record</code>) whenever two objects with the same ID/data should count as equal.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">a == b</span><span class="api-code">a.Equals(b)</span><span class="api-code">object.ReferenceEquals(a, b)</span><span class="api-code">IEquatable&lt;T&gt;</span><span class="api-code">GetHashCode()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-3">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Contiguous Memory Layout</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="14" y="24" font-size="11.5" font-weight="700" fill="#1e293b">int[] nums = new int[5] { 10, 20, 30, 40, 50 };</text>
+          
+          <g transform="translate(14, 42)">
+            <rect x="0" y="0" width="76" height="48" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="38" y="29" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#1e3a8a">10</text>
+            <text x="38" y="64" text-anchor="middle" font-family="monospace" font-size="10" fill="#64748b">[0] +0B</text>
+
+            <rect x="78" y="0" width="76" height="48" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="116" y="29" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#1e3a8a">20</text>
+            <text x="116" y="64" text-anchor="middle" font-family="monospace" font-size="10" fill="#64748b">[1] +4B</text>
+
+            <rect x="156" y="0" width="76" height="48" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="194" y="29" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#166534">30</text>
+            <text x="194" y="64" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#166534">[2] +8B</text>
+
+            <rect x="234" y="0" width="76" height="48" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="272" y="29" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#1e3a8a">40</text>
+            <text x="272" y="64" text-anchor="middle" font-family="monospace" font-size="10" fill="#64748b">[3] +12B</text>
+
+            <rect x="312" y="0" width="76" height="48" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="350" y="29" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#1e3a8a">50</text>
+            <text x="350" y="64" text-anchor="middle" font-family="monospace" font-size="10" fill="#64748b">[4] +16B</text>
+          </g>
+
+          <rect x="14" y="128" width="392" height="46" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+          <text x="210" y="147" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#166534">Address(nums[2]) = StartAddress + (2 × 4 bytes) → O(1)</text>
+          <text x="210" y="164" text-anchor="middle" font-size="10" fill="#15803d">Elements sit together in RAM, making loops very fast</text>
+
+          <rect x="14" y="188" width="392" height="48" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="210" y="207" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Fixed Size Limitation</text>
+          <text x="210" y="223" text-anchor="middle" font-size="10" fill="#7f1d1d">Array.Resize() creates a brand-new array and copies all elements over in O(n).</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Each <code>int</code> takes 4 bytes side-by-side. Reading <code>nums[2]</code> calculates the exact memory offset immediately without checking <code>[0]</code> or <code>[1]</code>.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">2. Arrays & Linear</span>
+              <span class="namespace-pill">System</span>
+            </div>
+            <h2 class="slide-title">Array (T[])</h2>
+            <p class="slide-overview">An Array stores a fixed number of same-typed elements side-by-side in one continuous block of memory. Because every slot has the exact same size, C# jumps directly to any index in O(1) without scanning earlier elements.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Index Access</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">arr[i]</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Search</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">O(log n) sorted</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Insert / Del</div>
+              <div class="bigo-val">N/A</div>
+              <div class="bigo-note">Fixed size</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Resize Copy</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">New alloc</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Fastest Indexed Access:</strong> Direct memory jump by index with zero wrapper overhead.</li><li><strong>Very Fast Iteration:</strong> Contiguous memory makes <code>for</code> and <code>foreach</code> loops fast.</li><li><strong>Low Memory Usage:</strong> No extra capacity buffer or node pointers.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Fixed Length:</strong> You cannot add or remove items once created without allocating a new array.</li><li><strong>No Add/Remove Methods:</strong> You must track empty slots manually if the array is only partially full.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Known Fixed Size:</strong> Days of the week, RGB pixels, file/network byte buffers, or lookup tables whose size never changes.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">new T[size]</span><span class="api-code">arr.Length</span><span class="api-code">Array.Sort()</span><span class="api-code">Array.BinarySearch()</span><span class="api-code">Array.Copy()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-4">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Jagged Array T[][] vs. Regular 2D Array T[,]</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="14" y="18" font-size="11" font-weight="700" fill="#1e40af">Jagged: int[][] (Variable Row Lengths)</text>
+          
+          <rect x="14" y="28" width="36" height="28" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+          <text x="32" y="46" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#1e3a8a">[0]</text>
+          <rect x="14" y="60" width="36" height="28" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+          <text x="32" y="78" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#1e3a8a">[1]</text>
+          <rect x="14" y="92" width="36" height="28" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+          <text x="32" y="110" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#1e3a8a">[2]</text>
+
+          <path d="M50 42 L74 42" stroke="#2563eb" stroke-width="1.4"/>
+          <polygon points="71,39 77,42 71,45" fill="#2563eb"/>
+          <path d="M50 74 L74 74" stroke="#2563eb" stroke-width="1.4"/>
+          <polygon points="71,71 77,74 71,77" fill="#2563eb"/>
+          <path d="M50 106 L74 106" stroke="#2563eb" stroke-width="1.4"/>
+          <polygon points="71,103 77,106 71,109" fill="#2563eb"/>
+
+          <g transform="translate(78, 28)">
+            <rect x="0" y="0" width="34" height="28" rx="3" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="17" y="18" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">5</text>
+            <rect x="36" y="0" width="34" height="28" rx="3" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="53" y="18" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">9</text>
+            <rect x="72" y="0" width="34" height="28" rx="3" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="89" y="18" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">2</text>
+          </g>
+          <g transform="translate(78, 60)">
+            <rect x="0" y="0" width="34" height="28" rx="3" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="17" y="18" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">7</text>
+            <text x="44" y="18" font-size="9.5" fill="#166534">No wasted cells!</text>
+          </g>
+          <g transform="translate(78, 92)">
+            <rect x="0" y="0" width="34" height="28" rx="3" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="17" y="18" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">1</text>
+            <rect x="36" y="0" width="34" height="28" rx="3" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="53" y="18" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">4</text>
+            <rect x="72" y="0" width="34" height="28" rx="3" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="89" y="18" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">8</text>
+            <rect x="108" y="0" width="34" height="28" rx="3" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="125" y="18" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">6</text>
+          </g>
+
+          <line x1="14" y1="132" x2="406" y2="132" stroke="#e2e8f0" stroke-width="1.2"/>
+
+          <text x="14" y="150" font-size="11" font-weight="700" fill="#92400e">Regular 2D Array: int[3, 4] (Fixed Rectangle Grid)</text>
+          <g transform="translate(14, 158)">
+            <rect x="0" y="0" width="36" height="24" fill="#eff6ff" stroke="#94a3b8"/><text x="18" y="16" text-anchor="middle" font-family="monospace" font-size="10">5</text>
+            <rect x="36" y="0" width="36" height="24" fill="#eff6ff" stroke="#94a3b8"/><text x="54" y="16" text-anchor="middle" font-family="monospace" font-size="10">9</text>
+            <rect x="72" y="0" width="36" height="24" fill="#eff6ff" stroke="#94a3b8"/><text x="90" y="16" text-anchor="middle" font-family="monospace" font-size="10">2</text>
+            <rect x="108" y="0" width="36" height="24" fill="#fef2f2" stroke="#fca5a5"/><text x="126" y="16" text-anchor="middle" font-family="monospace" font-size="10" fill="#991b1b">0</text>
+
+            <rect x="0" y="24" width="36" height="24" fill="#eff6ff" stroke="#94a3b8"/><text x="18" y="40" text-anchor="middle" font-family="monospace" font-size="10">7</text>
+            <rect x="36" y="24" width="36" height="24" fill="#fef2f2" stroke="#fca5a5"/><text x="54" y="40" text-anchor="middle" font-family="monospace" font-size="10" fill="#991b1b">0</text>
+            <rect x="72" y="24" width="36" height="24" fill="#fef2f2" stroke="#fca5a5"/><text x="90" y="40" text-anchor="middle" font-family="monospace" font-size="10" fill="#991b1b">0</text>
+            <rect x="108" y="24" width="36" height="24" fill="#fef2f2" stroke="#fca5a5"/><text x="126" y="40" text-anchor="middle" font-family="monospace" font-size="10" fill="#991b1b">0</text>
+
+            <rect x="0" y="48" width="36" height="24" fill="#eff6ff" stroke="#94a3b8"/><text x="18" y="64" text-anchor="middle" font-family="monospace" font-size="10">1</text>
+            <rect x="36" y="48" width="36" height="24" fill="#eff6ff" stroke="#94a3b8"/><text x="54" y="64" text-anchor="middle" font-family="monospace" font-size="10">4</text>
+            <rect x="72" y="48" width="36" height="24" fill="#eff6ff" stroke="#94a3b8"/><text x="90" y="64" text-anchor="middle" font-family="monospace" font-size="10">8</text>
+            <rect x="108" y="48" width="36" height="24" fill="#eff6ff" stroke="#94a3b8"/><text x="126" y="64" text-anchor="middle" font-family="monospace" font-size="10">6</text>
+
+            <text x="162" y="24" font-size="10" font-weight="600" fill="#991b1b">Red cells = wasted memory</text>
+            <text x="162" y="40" font-size="9.5" fill="#475569">All rows forced to width 4.</text>
+            <text x="162" y="56" font-size="9.5" fill="#475569">Uses single index: grid[r, c]</text>
+          </g>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Top: In <code>int[][]</code>, each row is its own independent array, so row <code>[1]</code> holds just 1 item. Bottom: In <code>int[3,4]</code>, every row must allocate 4 columns even when empty.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">2. Arrays & Linear</span>
+              <span class="namespace-pill">System</span>
+            </div>
+            <h2 class="slide-title">Jagged Arrays (T[][])</h2>
+            <p class="slide-overview">A Jagged Array is an array of arrays where each inner row is a separate array that can have a different length. In contrast, a regular 2D array (T[,]) forces every row to have the exact same width.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Element [r][c]</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Direct index</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Row Swap</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Ref swap</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Search</div>
+              <div class="bigo-val">O(R × C)</div>
+              <div class="bigo-note">Full scan</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Row Resize</div>
+              <div class="bigo-val">O(C)</div>
+              <div class="bigo-note">Single row</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Saves Memory on Uneven Rows:</strong> Short rows don't waste space on empty columns like a rectangular <code>[,]</code> grid.</li><li><strong>Fast Row Swaps:</strong> Replacing or swapping two rows only swaps array references in O(1).</li><li><strong>Faster Row Iteration:</strong> Each inner row is a standard 1D array, which C# loops through very quickly.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Two-Step Creation:</strong> You must create the outer array first, then initialize each inner row array in a loop.</li><li><strong>Null Row Risk:</strong> Forgetting to initialize a row leaves it <code>null</code>, causing a crash on access.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Uneven Rows:</strong> Student grades per subject, daily appointments per day, or triangle/staircase grids.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">new int[3][]</span><span class="api-code">jagged[r] = new int[len]</span><span class="api-code">jagged[r][c]</span><span class="api-code">jagged.Length</span><span class="api-code">jagged[r].Length</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-5">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Mixed object[] Storage & LINQ Conversion</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="14" y="20" font-size="11.5" font-weight="700" fill="#1e293b">ArrayList Backing object[] (Mixed References)</text>
+          
+          <g transform="translate(14, 30)">
+            <rect x="0" y="0" width="88" height="42" rx="4" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
+            <text x="44" y="18" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#991b1b">Boxed 42</text>
+            <text x="44" y="33" text-anchor="middle" font-size="9.5" fill="#7f1d1d">(int)</text>
+
+            <rect x="96" y="0" width="88" height="42" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="140" y="18" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#1e3a8a">"Ali"</text>
+            <text x="140" y="33" text-anchor="middle" font-size="9.5" fill="#1e40af">(string)</text>
+
+            <rect x="192" y="0" width="88" height="42" rx="4" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
+            <text x="236" y="18" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#991b1b">Boxed 99</text>
+            <text x="236" y="33" text-anchor="middle" font-size="9.5" fill="#7f1d1d">(int)</text>
+
+            <rect x="288" y="0" width="88" height="42" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="332" y="18" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#1e3a8a">true</text>
+            <text x="332" y="33" text-anchor="middle" font-size="9.5" fill="#1e40af">(bool)</text>
+          </g>
+
+          <path d="M110 76 L110 112" stroke="#ef4444" stroke-width="1.6"/>
+          <polygon points="106,109 114,109 110,116" fill="#ef4444"/>
+
+          <path d="M310 76 L310 112" stroke="#16a34a" stroke-width="1.6"/>
+          <polygon points="306,109 314,109 310,116" fill="#16a34a"/>
+
+          <rect x="14" y="118" width="186" height="114" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="107" y="138" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#991b1b">list.Cast&lt;int&gt;()</text>
+          <text x="107" y="157" text-anchor="middle" font-size="10" fill="#7f1d1d">Tries to cast EVERY item to int.</text>
+          <text x="107" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Hits "Ali" → CRASH!</text>
+          <text x="107" y="192" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#991b1b">InvalidCastException</text>
+          <text x="107" y="216" text-anchor="middle" font-size="9.5" fill="#7f1d1d">Use only when all items match T</text>
+
+          <rect x="214" y="118" width="192" height="114" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+          <text x="310" y="138" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#166534">list.OfType&lt;int&gt;()</text>
+          <text x="310" y="157" text-anchor="middle" font-size="10" fill="#14532d">Safely filters &amp; unboxes matches.</text>
+          <text x="310" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">Skips "Ali" &amp; true safely!</text>
+          <text x="310" y="192" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#166534">Yields: [ 42, 99 ]</text>
+          <text x="310" y="216" text-anchor="middle" font-size="9.5" fill="#14532d">Safe on mixed-type collections</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            <code>ArrayList</code> stores mixed <code>object</code> references. To run LINQ queries on it, <code>Cast&lt;T&gt;()</code> crashes if any item fails to cast, while <code>OfType&lt;T&gt;()</code> safely skips non-matching types.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">2. Arrays & Linear</span>
+              <span class="namespace-pill">System.Collections / System.Linq</span>
+            </div>
+            <h2 class="slide-title">ArrayList & Non-Generic LINQ</h2>
+            <p class="slide-overview">ArrayList is the old non-generic version of List<T>. It stores everything as object, which lets you mix different types in one list—but boxes every value type and gives zero compile-time type safety. To use LINQ on it, you must convert it using Cast<T>() or OfType<T>().</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Index Access</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Returns object</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Append</div>
+              <div class="bigo-val">O(1)*</div>
+              <div class="bigo-note">Boxes structs</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Insert / Del</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Shifts refs</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">OfType<T>()</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Filters matches</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Mixed Types:</strong> Can store unrelated types together in one list.</li><li><strong>LINQ Bridgeable:</strong> <code>OfType&lt;T&gt;()</code> extracts typed items safely from legacy collections.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Boxing Overhead:</strong> Every value type (<code>int</code>, <code>double</code>, structs) gets boxed on the heap.</li><li><strong>Runtime Cast Crashes:</strong> Compiler won't stop you from adding a string into a list of numbers.</li><li><strong>Obsolete:</strong> Replaced completely by <code>List&lt;T&gt;</code>.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Legacy Code Only:</strong> Only use when working with old .NET 1.x libraries that return <code>ArrayList</code>. Always use <code>List&lt;T&gt;</code> in new code.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">ArrayList</span><span class="api-code">list.Cast&lt;T&gt;()</span><span class="api-code">list.OfType&lt;T&gt;()</span><span class="api-code">Add(object)</span><span class="api-code">TrimToSize()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-6">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Internal Backing Array & 2x Capacity Doubling</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="14" y="22" font-size="11" font-weight="700" fill="#334155">1. Backing T[] Full (Count = 4, Capacity = 4)</text>
+          <g transform="translate(14, 32)">
+            <rect x="0" y="0" width="64" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="32" y="22" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#1e3a8a">10</text>
+            <text x="32" y="50" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#64748b">[0]</text>
+
+            <rect x="70" y="0" width="64" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="102" y="22" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#1e3a8a">20</text>
+            <text x="102" y="50" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#64748b">[1]</text>
+
+            <rect x="140" y="0" width="64" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="172" y="22" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#1e3a8a">30</text>
+            <text x="172" y="50" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#64748b">[2]</text>
+
+            <rect x="210" y="0" width="64" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="242" y="22" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#1e3a8a">40</text>
+            <text x="242" y="50" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#64748b">[3]</text>
+          </g>
+
+          <path d="M 145 94 L 145 122" stroke="#d97706" stroke-width="2" fill="none"/>
+          <polygon points="140,118 150,118 145,126" fill="#d97706"/>
+          <rect x="158" y="97" width="215" height="22" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+          <text x="166" y="112" font-family="monospace" font-size="10.5" font-weight="600" fill="#92400e">Add(50) → Allocate 2x &amp; Copy O(n)</text>
+
+          <text x="14" y="146" font-size="11" font-weight="700" fill="#166534">2. New T[] Allocated (Count = 5, Capacity = 8)</text>
+          <g transform="translate(14, 156)">
+            <rect x="0" y="0" width="44" height="34" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="22" y="21" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">10</text>
+            <text x="22" y="47" text-anchor="middle" font-family="monospace" font-size="9" fill="#64748b">[0]</text>
+
+            <rect x="49" y="0" width="44" height="34" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="71" y="21" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">20</text>
+            <text x="71" y="47" text-anchor="middle" font-family="monospace" font-size="9" fill="#64748b">[1]</text>
+
+            <rect x="98" y="0" width="44" height="34" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="120" y="21" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">30</text>
+            <text x="120" y="47" text-anchor="middle" font-family="monospace" font-size="9" fill="#64748b">[2]</text>
+
+            <rect x="147" y="0" width="44" height="34" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="169" y="21" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">40</text>
+            <text x="169" y="47" text-anchor="middle" font-family="monospace" font-size="9" fill="#64748b">[3]</text>
+
+            <rect x="196" y="0" width="44" height="34" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="218" y="21" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#166534">50</text>
+            <text x="218" y="47" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#166534">[4]</text>
+
+            <rect x="245" y="0" width="44" height="34" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3 2"/>
+            <text x="267" y="21" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">_</text>
+            <text x="267" y="47" text-anchor="middle" font-family="monospace" font-size="9" fill="#94a3b8">[5]</text>
+
+            <rect x="294" y="0" width="44" height="34" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3 2"/>
+            <text x="316" y="21" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">_</text>
+            <text x="316" y="47" text-anchor="middle" font-family="monospace" font-size="9" fill="#94a3b8">[6]</text>
+
+            <rect x="343" y="0" width="44" height="34" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3 2"/>
+            <text x="365" y="21" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">_</text>
+            <text x="365" y="47" text-anchor="middle" font-family="monospace" font-size="9" fill="#94a3b8">[7]</text>
+          </g>
+          <text x="316" y="224" text-anchor="middle" font-size="10" fill="#64748b">Next 3 Add() calls run in O(1)</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            When <code>Count == Capacity</code> (4/4), calling <code>Add(50)</code> allocates a 2x larger array (8 slots), copies the 4 items over, and leaves 3 empty slots ready for instant <code>O(1)</code> appends.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">2. Arrays & Linear</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">List&lt;T&gt;</h2>
+            <p class="slide-overview">List<T> is a dynamic array that grows automatically as you add items. Internally it uses a regular array (T[]); when that array fills up, List<T> creates a new array at 2x capacity and copies existing items over.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Index Access</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">list[i]</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Append</div>
+              <div class="bigo-val">O(1)*</div>
+              <div class="bigo-note">*Amortized</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Insert / Del</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Shifts tail</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Search</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">O(log n) sorted</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Fast Iteration:</strong> Contiguous memory makes <code>foreach</code> and <code>for</code> loops very fast.</li><li><strong>Zero Boxing:</strong> Stores value types (<code>int</code>, structs) directly without heap wrappers.</li><li><strong>Instant Indexing:</strong> Direct index lookup via <code>list[i]</code> in O(1).</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Slow Middle Edits:</strong> <code>Insert(0, x)</code> or <code>RemoveAt(0)</code> has to shift every item after it in O(n).</li><li><strong>Resize Copies:</strong> Doubling capacity occasionally triggers an O(n) array copy.</li><li><strong>Linear Unsorted Search:</strong> <code>Contains()</code> checks item by item unless sorted first.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Default List Choice:</strong> Use whenever you need an ordered sequence, fast iteration, or access by index.</li><li>• <strong>Tip:</strong> Pass initial size <code>new List&lt;T&gt;(capacity)</code> if you know the count ahead of time to avoid resizing.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">Add()</span><span class="api-code">Insert(i, x)</span><span class="api-code">RemoveAt(i)</span><span class="api-code">BinarySearch()</span><span class="api-code">TrimExcess()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-7">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Mutation → Event Broadcast → UI Auto-Refresh</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <rect x="14" y="20" width="175" height="90" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="101" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">ObservableCollection&lt;T&gt;</text>
+          <text x="101" y="60" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#334155">items.Add("Task 3");</text>
+          <text x="101" y="78" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#334155">items.RemoveAt(0);</text>
+          <text x="101" y="96" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#334155">items.Move(1, 0);</text>
+
+          <path d="M192 65 L245 65" stroke="#d97706" stroke-width="2"/>
+          <polygon points="241,60 249,65 241,70" fill="#d97706"/>
+          <text x="220" y="55" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Fires</text>
+
+          <rect x="252" y="20" width="154" height="90" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="329" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">CollectionChanged</text>
+          <text x="329" y="62" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#78350f">Action: Add/Remove/Reset</text>
+          <text x="329" y="78" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#78350f">NewItems / OldItems</text>
+          <text x="329" y="94" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#78350f">NewStartingIndex</text>
+
+          <path d="M329 112 L329 144" stroke="#16a34a" stroke-width="2"/>
+          <polygon points="324,140 334,140 329,148" fill="#16a34a"/>
+
+          <rect x="14" y="150" width="392" height="82" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="210" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">Subscribed UI Controls (WPF / MAUI / WinUI / Avalonia)</text>
+          <text x="210" y="191" text-anchor="middle" font-size="10.5" fill="#14532d">ListView / DataGrid listens automatically and updates ONLY the changed row.</text>
+          <text x="210" y="211" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">Warning: No AddRange() — adding 1,000 items fires 1,000 separate UI events!</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Calling <code>Add()</code> or <code>Move()</code> updates the list and immediately triggers <code>CollectionChanged</code> with details of what changed, so bound UI lists update automatically.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">2. Arrays & Linear</span>
+              <span class="namespace-pill">System.Collections.ObjectModel</span>
+            </div>
+            <h2 class="slide-title">ObservableCollection&lt;T&gt;</h2>
+            <p class="slide-overview">ObservableCollection<T> is a dynamic list that fires a CollectionChanged event whenever items are added, removed, moved, or cleared—allowing UI controls to refresh automatically.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Index Access</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Same as List</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Add / Remove</div>
+              <div class="bigo-val">O(1) / O(n)</div>
+              <div class="bigo-note">+ Event cost</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Bulk Add</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">n UI events!</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Search</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Linear scan</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Automatic UI Sync:</strong> Keeps WPF, MAUI, or WinUI lists in sync with your data without manual refresh code.</li><li><strong>Detailed Change Info:</strong> Reports the exact <code>Action</code> (Add, Remove, Replace, Move, Reset) and index.</li><li><strong>Built-in Move():</strong> Reorders items in place with a single <code>Move</code> event.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>No AddRange():</strong> Adding 5,000 items in a loop fires 5,000 UI updates and can freeze the UI.</li><li><strong>UI Thread Only:</strong> Updating a UI-bound collection from a background thread throws an exception.</li><li><strong>List Changes Only:</strong> Does NOT detect property edits inside an item unless the item implements <code>INotifyPropertyChanged</code>.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Desktop / Mobile UI Binding:</strong> Use for lists bound to UI controls in WPF, MAUI, WinUI, or Avalonia. Use plain <code>List&lt;T&gt;</code> for backend code.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">CollectionChanged</span><span class="api-code">NotifyCollectionChangedAction</span><span class="api-code">Move(oldIdx, newIdx)</span><span class="api-code">Add()</span><span class="api-code">Clear()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-8">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Doubly-Linked Nodes in Memory</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <rect x="24" y="18" width="66" height="24" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="57" y="34" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#1e3a8a">First</text>
+          <path d="M57 42 L57 68" stroke="#2563eb" stroke-width="1.6"/>
+          <polygon points="53,65 61,65 57,72" fill="#2563eb"/>
+
+          <rect x="315" y="18" width="66" height="24" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="348" y="34" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#1e3a8a">Last</text>
+          <path d="M348 42 L348 68" stroke="#2563eb" stroke-width="1.6"/>
+          <polygon points="344,65 352,65 348,72" fill="#2563eb"/>
+
+          <g transform="translate(14, 74)">
+            <rect x="0" y="0" width="110" height="54" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+            <line x1="30" y1="0" x2="30" y2="54" stroke="#cbd5e1"/>
+            <line x1="80" y1="0" x2="80" y2="54" stroke="#cbd5e1"/>
+            <text x="15" y="31" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#94a3b8">null</text>
+            <text x="55" y="32" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#0f172a">"A"</text>
+            <text x="95" y="31" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#2563eb">Next</text>
+          </g>
+
+          <path d="M126 93 L152 93" stroke="#16a34a" stroke-width="1.6"/>
+          <polygon points="149,89 156,93 149,97" fill="#16a34a"/>
+          <path d="M154 111 L128 111" stroke="#d97706" stroke-width="1.6"/>
+          <polygon points="131,107 124,111 131,115" fill="#d97706"/>
+
+          <g transform="translate(156, 74)">
+            <rect x="0" y="0" width="110" height="54" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+            <line x1="30" y1="0" x2="30" y2="54" stroke="#bbf7d0"/>
+            <line x1="80" y1="0" x2="80" y2="54" stroke="#bbf7d0"/>
+            <text x="15" y="31" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#d97706">Prev</text>
+            <text x="55" y="32" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#166534">"B"</text>
+            <text x="95" y="31" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#16a34a">Next</text>
+          </g>
+
+          <path d="M268 93 L294 93" stroke="#16a34a" stroke-width="1.6"/>
+          <polygon points="291,89 298,93 291,97" fill="#16a34a"/>
+          <path d="M296 111 L270 111" stroke="#d97706" stroke-width="1.6"/>
+          <polygon points="273,107 266,111 273,115" fill="#d97706"/>
+
+          <g transform="translate(298, 74)">
+            <rect x="0" y="0" width="108" height="54" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+            <line x1="30" y1="0" x2="30" y2="54" stroke="#cbd5e1"/>
+            <line x1="78" y1="0" x2="78" y2="54" stroke="#cbd5e1"/>
+            <text x="15" y="31" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#d97706">Prev</text>
+            <text x="54" y="32" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#0f172a">"C"</text>
+            <text x="93" y="31" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#94a3b8">null</text>
+          </g>
+
+          <rect x="14" y="148" width="392" height="84" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="210" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">O(1) Insert &amp; Remove Without Shifting</text>
+          <text x="210" y="186" text-anchor="middle" font-size="10" fill="#334155">Removing "B" simply updates A.Next = C and C.Prev = A.</text>
+          <text x="210" y="204" text-anchor="middle" font-size="10" fill="#991b1b">No [i] indexer — reaching the 500th item requires walking 500 links.</text>
+          <text x="210" y="220" text-anchor="middle" font-size="10" fill="#64748b">Each node allocates extra memory for Prev and Next pointers.</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Each node holds a value plus <code>Prev</code> and <code>Next</code> pointers. Removing node <code>"B"</code> only updates two references in O(1), with no shifting.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">2. Arrays & Linear</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">LinkedList&lt;T&gt;</h2>
+            <p class="slide-overview">LinkedList<T> is a doubly-linked chain of nodes where each node stores a value plus pointers to the Previous and Next nodes. Adding or removing a node only rewires adjacent pointers in O(1) without shifting any elements.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Index Access</div>
+              <div class="bigo-val">N/A</div>
+              <div class="bigo-note">No [i]</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Search</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Pointer walk</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Add/Del Node</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">With node ref</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Add First/Last</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Head/Tail</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>O(1) Middle Insert/Remove:</strong> Adding or removing via <code>LinkedListNode&lt;T&gt;</code> never shifts other items.</li><li><strong>No Resize Copies:</strong> Grows one node at a time without copying the collection.</li><li><strong>O(1) Both Ends:</strong> <code>AddFirst</code>, <code>AddLast</code>, <code>RemoveFirst</code>, <code>RemoveLast</code> are all O(1).</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>No Index Access:</strong> Cannot do <code>list[i]</code>; finding an item by position takes O(n).</li><li><strong>Extra Memory Per Item:</strong> Every element creates a separate node object with two pointers.</li><li><strong>Slower Iteration:</strong> Nodes are scattered in memory, making loops slower than <code>List&lt;T&gt;</code>.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>LRU Cache & Music Playlists:</strong> Moving recently used items to the front in O(1) when paired with a <code>Dictionary</code>.</li><li>• <strong>Avoid for Normal Lists:</strong> <code>List&lt;T&gt;</code> is faster for almost all everyday scenarios.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">AddFirst()</span><span class="api-code">AddLast()</span><span class="api-code">AddAfter(node, val)</span><span class="api-code">Remove(node)</span><span class="api-code">LinkedListNode&lt;T&gt;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-9">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">LIFO (Last-In, First-Out) Operations</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <path d="M125 65 L125 225 L235 225 L235 65" stroke="#475569" stroke-width="2.5" fill="none"/>
+          
+          <rect x="135" y="182" width="90" height="34" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+          <text x="180" y="203" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">Page 1</text>
+
+          <rect x="135" y="142" width="90" height="34" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+          <text x="180" y="163" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">Page 2</text>
+
+          <rect x="135" y="102" width="90" height="34" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="180" y="123" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#166534">Page 3 (Top)</text>
+
+          <path d="M72 45 C115 45, 150 60, 162 95" stroke="#16a34a" stroke-width="1.8" fill="none"/>
+          <polygon points="157,93 166,91 163,99" fill="#16a34a"/>
+          <rect x="14" y="24" width="105" height="36" rx="5" fill="#f0fdf4" stroke="#bbf7d0"/>
+          <text x="66" y="40" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">Push(x) O(1)*</text>
+          <text x="66" y="53" text-anchor="middle" font-size="9.5" fill="#15803d">Adds to Top</text>
+
+          <path d="M198 95 C212 60, 250 45, 292 45" stroke="#ef4444" stroke-width="1.8" fill="none"/>
+          <polygon points="289,41 296,45 289,49" fill="#ef4444"/>
+          <rect x="298" y="24" width="108" height="36" rx="5" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="352" y="40" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#991b1b">Pop() O(1)</text>
+          <text x="352" y="53" text-anchor="middle" font-size="9.5" fill="#7f1d1d">Removes Top</text>
+
+          <rect x="262" y="102" width="144" height="44" rx="5" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="334" y="120" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#92400e">Peek() / TryPeek()</text>
+          <text x="334" y="136" text-anchor="middle" font-size="9.5" fill="#78350f">Reads Top without removal</text>
+
+          <rect x="262" y="160" width="144" height="56" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="334" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Empty Stack Guard</text>
+          <text x="334" y="195" text-anchor="middle" font-size="9.5" fill="#475569">Pop() on empty throws;</text>
+          <text x="334" y="208" text-anchor="middle" font-size="9.5" fill="#166534">use TryPop(out T)!</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Everything happens at the <code>Top</code>. <code>Page 3</code> was pushed last, so <code>Peek()</code> reads it and <code>Pop()</code> removes it before <code>Page 2</code> can be reached.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">3. Restricted & Specialized</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">Stack&lt;T&gt;</h2>
+            <p class="slide-overview">Stack<T> is a Last-In, First-Out (LIFO) collection: the last item pushed onto the top is always the first item popped off.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Push</div>
+              <div class="bigo-val">O(1)*</div>
+              <div class="bigo-note">*Amortized</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Pop</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Top only</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Peek</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Read top</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Search</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Contains()</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Clear Intent:</strong> Enforces LIFO rules so callers can only touch the top element.</li><li><strong>Fast O(1) Operations:</strong> <code>Push</code>, <code>Pop</code>, and <code>Peek</code> run in constant time.</li><li><strong>Safe Try* Methods:</strong> <code>TryPop</code> and <code>TryPeek</code> return <code>false</code> instead of throwing when empty.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>No Index Access:</strong> Cannot access <code>stack[i]</code>; you must pop elements to reach deeper items.</li><li><strong>Throws When Empty:</strong> <code>Pop()</code> and <code>Peek()</code> throw InvalidOperationException if <code>Count == 0</code>.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Undo / Redo & Browser Back:</strong> Push each action onto a stack and pop to revert.</li><li>• <strong>Parsing & DFS:</strong> Bracket matching <code>({[]})</code>, expression evaluation, and Depth-First Search.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">Push(item)</span><span class="api-code">Pop()</span><span class="api-code">Peek()</span><span class="api-code">TryPop(out x)</span><span class="api-code">TryPeek(out x)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-10">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">FIFO (First-In, First-Out) Waiting Line</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <!-- Open-ended horizontal pipe -->
+          <line x1="45" y1="95" x2="375" y2="95" stroke="#475569" stroke-width="2.5"/>
+          <line x1="45" y1="155" x2="375" y2="155" stroke="#475569" stroke-width="2.5"/>
+
+          <!-- Items inside pipe -->
+          <rect x="60" y="104" width="88" height="42" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+          <text x="104" y="129" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#92400e">Job 1 (1st)</text>
+
+          <rect x="162" y="104" width="88" height="42" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="206" y="129" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">Job 2 (2nd)</text>
+
+          <rect x="264" y="104" width="88" height="42" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="308" y="129" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#166534">Job 3 (Last)</text>
+
+          <!-- Dequeue Left -->
+          <path d="M55 125 L18 125" stroke="#ef4444" stroke-width="2"/>
+          <polygon points="22,120 14,125 22,130" fill="#ef4444"/>
+          <rect x="14" y="24" width="142" height="44" rx="5" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="85" y="42" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#991b1b">Dequeue() O(1)</text>
+          <text x="85" y="58" text-anchor="middle" font-size="9.5" fill="#7f1d1d">Removes Front (Job 1)</text>
+          <path d="M85 68 L85 90" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+          <!-- Enqueue Right -->
+          <path d="M402 125 L365 125" stroke="#16a34a" stroke-width="2"/>
+          <polygon points="369,120 361,125 369,130" fill="#16a34a"/>
+          <rect x="264" y="24" width="142" height="44" rx="5" fill="#f0fdf4" stroke="#bbf7d0"/>
+          <text x="335" y="42" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#166534">Enqueue(x) O(1)*</text>
+          <text x="335" y="58" text-anchor="middle" font-size="9.5" fill="#15803d">Adds to Back (Job 3)</text>
+          <path d="M335 68 L335 90" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+          <!-- Peek Box Bottom -->
+          <rect x="14" y="178" width="392" height="54" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="210" y="198" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0f172a">Peek() / TryPeek() → Reads "Job 1" without removing it</text>
+          <text x="210" y="216" text-anchor="middle" font-size="10" fill="#475569">Use TryDequeue(out x) to safely handle an empty queue without exceptions.</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            New items enter at the back via <code>Enqueue()</code> (<code>Job 3</code>), and <code>Dequeue()</code> always removes the oldest item from the front (<code>Job 1</code>).
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">3. Restricted & Specialized</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">Queue&lt;T&gt;</h2>
+            <p class="slide-overview">Queue<T> is a First-In, First-Out (FIFO) collection: items leave in the exact order they arrived—just like a waiting line.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Enqueue</div>
+              <div class="bigo-val">O(1)*</div>
+              <div class="bigo-note">*Amortized</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Dequeue</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Front only</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Peek</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Read front</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Search</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Contains()</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Fair FIFO Order:</strong> Processes tasks in the exact sequence they were received.</li><li><strong>Fast O(1) Front Removal:</strong> Removing from the front is O(1) (unlike <code>List&lt;T&gt;.RemoveAt(0)</code> which is O(n)).</li><li><strong>Safe Try* Methods:</strong> <code>TryDequeue</code> and <code>TryPeek</code> avoid exceptions on an empty queue.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>No Index Access:</strong> Cannot inspect middle items by index without iterating.</li><li><strong>Not Thread-Safe:</strong> Use <code>ConcurrentQueue&lt;T&gt;</code> if multiple threads enqueue/dequeue simultaneously.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Task Pipelines & Buffering:</strong> Print queues, background job processing, and customer support ticket queues.</li><li>• <strong>BFS Traversal:</strong> Breadth-First Search (level-by-level traversal in trees and graphs).</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">Enqueue(item)</span><span class="api-code">Dequeue()</span><span class="api-code">Peek()</span><span class="api-code">TryDequeue(out x)</span><span class="api-code">TryPeek(out x)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-11">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Memory Comparison: bool[] vs. BitArray</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="14" y="22" font-size="11.5" font-weight="700" fill="#991b1b">Standard bool[8] → Uses 8 Bytes (1 full byte per flag)</text>
+          <g transform="translate(14, 32)">
+            <rect x="0" y="0" width="46" height="32" rx="3" fill="#fef2f2" stroke="#ef4444"/>
+            <text x="23" y="20" text-anchor="middle" font-family="monospace" font-size="10" fill="#991b1b">1 Byte</text>
+            <rect x="49" y="0" width="46" height="32" rx="3" fill="#fef2f2" stroke="#ef4444"/>
+            <text x="72" y="20" text-anchor="middle" font-family="monospace" font-size="10" fill="#991b1b">1 Byte</text>
+            <rect x="98" y="0" width="46" height="32" rx="3" fill="#fef2f2" stroke="#ef4444"/>
+            <text x="121" y="20" text-anchor="middle" font-family="monospace" font-size="10" fill="#991b1b">1 Byte</text>
+            <rect x="147" y="0" width="46" height="32" rx="3" fill="#fef2f2" stroke="#ef4444"/>
+            <text x="170" y="20" text-anchor="middle" font-family="monospace" font-size="10" fill="#991b1b">1 Byte</text>
+            <text x="208" y="20" font-size="10.5" font-weight="600" fill="#7f1d1d">... 7 bits wasted per bool</text>
+          </g>
+
+          <text x="14" y="92" font-size="11.5" font-weight="700" fill="#166534">BitArray(8) → Uses 1 Byte total (1 Bit per flag = 8x smaller)</text>
+          <g transform="translate(14, 102)">
+            <rect x="0" y="0" width="46" height="36" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="23" y="23" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#166534">1</text>
+            <rect x="49" y="0" width="46" height="36" rx="3" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="72" y="23" text-anchor="middle" font-family="monospace" font-size="12" fill="#64748b">0</text>
+            <rect x="98" y="0" width="46" height="36" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="121" y="23" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#166534">1</text>
+            <rect x="147" y="0" width="46" height="36" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="170" y="23" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#166534">1</text>
+            <rect x="196" y="0" width="46" height="36" rx="3" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="219" y="23" text-anchor="middle" font-family="monospace" font-size="12" fill="#64748b">0</text>
+            <rect x="245" y="0" width="46" height="36" rx="3" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="268" y="23" text-anchor="middle" font-family="monospace" font-size="12" fill="#64748b">0</text>
+            <rect x="294" y="0" width="46" height="36" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="317" y="23" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#166534">1</text>
+            <rect x="343" y="0" width="46" height="36" rx="3" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="366" y="23" text-anchor="middle" font-family="monospace" font-size="12" fill="#64748b">0</text>
+          </g>
+
+          <rect x="14" y="158" width="392" height="76" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="210" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Fast Bulk Bitwise Operations</text>
+          <text x="210" y="196" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#1e40af">flagsA.And(flagsB)  |  flagsA.Or(flagsB)  |  flagsA.Xor(flagsB)</text>
+          <text x="210" y="214" text-anchor="middle" font-size="10" fill="#334155">Combines entire sets of flags in one step instead of looping bit by bit.</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            8 flags take 8 full bytes in <code>bool[]</code>, whereas <code>BitArray</code> packs all 8 bits into a single byte and lets you combine two flag sets using <code>And()</code>, <code>Or()</code>, or <code>Xor()</code>.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">3. Restricted & Specialized</span>
+              <span class="namespace-pill">System.Collections</span>
+            </div>
+            <h2 class="slide-title">BitArray</h2>
+            <p class="slide-overview">BitArray stores a compact list of true/false values where each boolean takes just 1 bit (0 or 1) instead of 1 full byte—making it 8x smaller than bool[] and supporting fast bitwise AND, OR, XOR, and NOT operations.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Get / Set [i]</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Bit lookup</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">And/Or/Xor</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Bulk bitwise</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Space</div>
+              <div class="bigo-val">1 bit/item</div>
+              <div class="bigo-note">8x smaller</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Resize</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Length prop</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>8x Less Memory:</strong> 1 million booleans take ~125 KB instead of 1 MB.</li><li><strong>Built-in Bitwise Logic:</strong> <code>And()</code>, <code>Or()</code>, <code>Xor()</code>, and <code>Not()</code> compare thousands of flags quickly.</li><li><strong>Resizable:</strong> You can change <code>bits.Length</code> at runtime.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Modifies In-Place:</strong> <code>a.And(b)</code> overwrites <code>a</code> directly instead of returning a new BitArray.</li><li><strong>Only Stores Booleans:</strong> Cannot hold numbers or objects—only <code>true</code> / <code>false</code>.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Large Sets of On/Off Flags:</strong> Seat availability grids, user permission masks, prime number sieves, or tracking thousands of boolean states.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">new BitArray(len)</span><span class="api-code">bits[i]</span><span class="api-code">SetAll(bool)</span><span class="api-code">And() / Or() / Xor()</span><span class="api-code">Not()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-12">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Legacy Tuple Class vs. Modern ValueTuple Struct</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <rect x="14" y="18" width="186" height="122" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+          <text x="107" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Tuple&lt;int, string&gt; (Old)</text>
+          <text x="107" y="56" text-anchor="middle" font-size="10" fill="#7f1d1d">• Reference Type (Heap)</text>
+          <text x="107" y="73" text-anchor="middle" font-size="10" fill="#7f1d1d">• Read-only / Immutable</text>
+          <text x="107" y="90" text-anchor="middle" font-size="10" fill="#7f1d1d">• Forced names: Item1, Item2</text>
+          <text x="107" y="114" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#991b1b">Tuple.Create(1, "Ali")</text>
+
+          <rect x="214" y="18" width="192" height="122" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+          <text x="310" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">(int Id, string Name) (Modern)</text>
+          <text x="310" y="56" text-anchor="middle" font-size="10" fill="#14532d">• Value Type Struct (Stack)</text>
+          <text x="310" y="73" text-anchor="middle" font-size="10" fill="#14532d">• Mutable fields</text>
+          <text x="310" y="90" text-anchor="middle" font-size="10" fill="#14532d">• Custom readable names</text>
+          <text x="310" y="114" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#166534">(Id: 1, Name: "Ali")</text>
+
+          <rect x="14" y="156" width="392" height="78" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="210" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Clean Multi-Return &amp; Deconstruction</text>
+          <text x="210" y="196" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#0f172a">(bool ok, int count) GetStats() =&gt; (true, 42);</text>
+          <text x="210" y="215" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#2563eb">var (ok, count) = GetStats();  // Unpacks directly into variables</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Modern C# tuples <code>(int Id, string Name)</code> compile to a stack struct (<code>ValueTuple</code>), avoiding heap allocations and letting callers unpack fields via <code>var (id, name) = ...</code>.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">3. Restricted & Specialized</span>
+              <span class="namespace-pill">System</span>
+            </div>
+            <h2 class="slide-title">Tuples (Tuple vs. ValueTuple)</h2>
+            <p class="slide-overview">Tuples let you group multiple values together (like returning 2 or 3 values from a method) without creating a dedicated class or struct. Modern C# uses ValueTuple (T1, T2) on the stack with custom field names.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Field Access</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Direct struct</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Allocation</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Stack (0 GC)</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Equality ==</div>
+              <div class="bigo-val">O(k)</div>
+              <div class="bigo-note">Field-by-field</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Deconstruct</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Compile sugar</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Zero Heap Allocation:</strong> <code>ValueTuple</code> is a struct—returning multiple values creates zero garbage.</li><li><strong>Cleaner Than 'out' Params:</strong> Works in <code>async</code> methods (which do not allow <code>out</code> parameters).</li><li><strong>Value Equality:</strong> <code>(1, "A") == (1, "A")</code> returns <code>true</code> automatically.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Gets Messy Beyond 3 Items:</strong> Tuples with 4+ fields become hard to read; create a <code>record</code> or <code>class</code> instead.</li><li><strong>Compile-Time Names Only:</strong> Custom field names disappear at runtime (reflection only sees <code>Item1</code>, <code>Item2</code>).</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Returning 2–3 Values:</strong> Helper methods returning <code>(bool Success, T Data)</code> or <code>(int Min, int Max)</code>.</li><li>• <strong>Composite Keys:</strong> Using <code>Dictionary&lt;(int Row, int Col), Cell&gt;</code> for 2D grid coordinates.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">(int a, string b)</span><span class="api-code">var (a, b) = fn()</span><span class="api-code">t.Item1</span><span class="api-code">Tuple.Create()</span><span class="api-code">==</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-13">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Non-Generic Hash Buckets & Boxing Overhead</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="14" y="20" font-size="11.5" font-weight="700" fill="#1e293b">Hashtable Bucket Array (object Key → object Value)</text>
+
+          <rect x="14" y="34" width="120" height="36" rx="5" fill="#fffbeb" stroke="#d97706"/>
+          <text x="74" y="56" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#92400e">ht[101] = 500;</text>
+
+          <path d="M136 52 L176 52" stroke="#d97706" stroke-width="1.6"/>
+          <polygon points="173,48 180,52 173,56" fill="#d97706"/>
+          <text x="156" y="44" text-anchor="middle" font-size="9" fill="#b45309">Hash</text>
+
+          <g transform="translate(182, 30)">
+            <rect x="0" y="0" width="224" height="44" rx="5" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4"/>
+            <text x="112" y="18" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#991b1b">Bucket[3]: DictionaryEntry</text>
+            <text x="112" y="34" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#7f1d1d">Key: Boxed(101) | Val: Boxed(500)</text>
+
+            <rect x="0" y="52" width="224" height="36" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="112" y="74" text-anchor="middle" font-family="monospace" font-size="10" fill="#64748b">Bucket[4]: Empty (null)</text>
+          </g>
+
+          <rect x="14" y="134" width="392" height="100" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="210" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Key Differences vs. Dictionary&lt;K, V&gt;</text>
+          <text x="210" y="173" text-anchor="middle" font-size="10" fill="#334155">1. Missing Key: ht["missing"] returns null (Dictionary throws KeyNotFoundException).</text>
+          <text x="210" y="191" text-anchor="middle" font-size="10" fill="#991b1b">2. Double Boxing: Value-type keys AND values are both boxed on the heap.</text>
+          <text x="210" y="209" text-anchor="middle" font-size="10" fill="#166534">3. Thread Safety: Safe for multiple reader threads with one writer thread.</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Storing <code>ht[101] = 500</code> boxes both the integer key and value inside a <code>DictionaryEntry</code>. Reading a missing key returns <code>null</code> instead of throwing.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">4. Hash & Sets</span>
+              <span class="namespace-pill">System.Collections</span>
+            </div>
+            <h2 class="slide-title">Hashtable</h2>
+            <p class="slide-overview">Hashtable is the old non-generic key-value collection. It uses key.GetHashCode() for O(1) lookup, but stores both keys and values as object—causing boxing and returning null if a key is missing.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Lookup</div>
+              <div class="bigo-val">O(1)*</div>
+              <div class="bigo-note">*O(n) worst</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Insert</div>
+              <div class="bigo-val">O(1)*</div>
+              <div class="bigo-note">Boxes key/val</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Delete</div>
+              <div class="bigo-val">O(1)*</div>
+              <div class="bigo-note">Remove(key)</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Space</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">High overhead</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Multi-Reader Safe:</strong> Supports multiple simultaneous readers alongside one writer without locks.</li><li><strong>No Crash on Missing Key:</strong> <code>ht[key]</code> returns <code>null</code> instead of throwing when a key is absent.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Double Boxing:</strong> Both value-type keys and values allocate heap objects.</li><li><strong>Manual Casting:</strong> Every lookup requires casting <code>(int)ht[key]</code>, risking InvalidCastException.</li><li><strong>Obsolete:</strong> Superseded by <code>Dictionary&lt;TKey, TValue&gt;</code>.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Legacy Interop Only:</strong> Never use in modern C#. Use <code>Dictionary&lt;K, V&gt;</code> (or <code>ConcurrentDictionary&lt;K, V&gt;</code> for multi-threading).</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">Hashtable</span><span class="api-code">DictionaryEntry</span><span class="api-code">ht[key]</span><span class="api-code">ContainsKey()</span><span class="api-code">Hashtable.Synchronized()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-14">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Key → Hash Function → Storage Bucket Lookup</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="14" y="20" font-size="11.5" font-weight="700" fill="#1e293b">O(1) Key-to-Bucket Hash Lookup</text>
+
+          <!-- Keys Left -->
+          <rect x="14" y="42" width="96" height="36" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="62" y="64" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">"SA"</text>
+
+          <rect x="14" y="106" width="96" height="36" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="62" y="128" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#166534">"AE"</text>
+
+          <!-- Hash Arrows -->
+          <path d="M112 60 L192 60" stroke="#2563eb" stroke-width="1.6"/>
+          <polygon points="189,56 196,60 189,64" fill="#2563eb"/>
+          <text x="152" y="52" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#1e40af">Hash → [1]</text>
+
+          <path d="M112 124 L192 146" stroke="#16a34a" stroke-width="1.6"/>
+          <polygon points="188,149 196,147 190,141" fill="#16a34a"/>
+          <text x="150" y="150" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#15803d">Hash → [3]</text>
+
+          <!-- Buckets Right -->
+          <g transform="translate(198, 28)">
+            <rect x="0" y="0" width="208" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="104" y="20" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#94a3b8">Bucket [0] : empty</text>
+
+            <rect x="0" y="38" width="208" height="36" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="104" y="60" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#1e3a8a">Bucket [1] : "SA" → "Riyadh"</text>
+
+            <rect x="0" y="80" width="208" height="32" rx="4" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="104" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#94a3b8">Bucket [2] : empty</text>
+
+            <rect x="0" y="118" width="208" height="36" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="104" y="140" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#166534">Bucket [3] : "AE" → "Abu Dhabi"</text>
+          </g>
+
+          <!-- Safe Lookup Callout -->
+          <rect x="14" y="192" width="392" height="44" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="210" y="210" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#92400e">if (dict.TryGetValue(key, out var val))  // Best practice: 1 lookup!</text>
+          <text x="210" y="226" text-anchor="middle" font-size="9.5" fill="#78350f">Calling dict[missingKey] throws KeyNotFoundException.</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Passing <code>"SA"</code> computes its hash code to jump directly to <code>Bucket [1]</code> and retrieve <code>"Riyadh"</code> in O(1) without scanning other keys.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">4. Hash & Sets</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">Dictionary&lt;TKey, TValue&gt;</h2>
+            <p class="slide-overview">Dictionary<TKey, TValue> stores unique keys mapped to values for O(1) lookup. It runs GetHashCode() on the key to jump straight to a storage bucket; if two different keys produce the same bucket index (a hash collision), it resolves them internally using Equals().</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Lookup</div>
+              <div class="bigo-val">O(1)*</div>
+              <div class="bigo-note">*O(n) collision</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Insert</div>
+              <div class="bigo-val">O(1)*</div>
+              <div class="bigo-note">Amortized</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Delete</div>
+              <div class="bigo-val">O(1)*</div>
+              <div class="bigo-note">Remove(key)</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Space</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Hash table</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Fastest Key Lookup:</strong> O(1) average lookup with zero boxing for value-type keys and values.</li><li><strong>Safe TryGetValue():</strong> Checks existence and retrieves the value in a single step without throwing.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Unordered:</strong> Items are placed by hash code, not sorted order.</li><li><strong>Unique Keys Only:</strong> <code>Add(existingKey, val)</code> throws ArgumentException (use <code>dict[k] = v</code> to overwrite).</li><li><strong>Not Thread-Safe:</strong> Use <code>ConcurrentDictionary&lt;K, V&gt;</code> when multiple threads write at once.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Fast Lookups by ID/Key:</strong> Caching objects by ID, counting word/item frequencies, and replacing nested loops.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">TryGetValue(k, out v)</span><span class="api-code">TryAdd(k, v)</span><span class="api-code">dict[k] = v</span><span class="api-code">ContainsKey(k)</span><span class="api-code">Remove(k)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-15">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">HashSet<T> Deduplication & Bucket Storage</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="14" y="20" font-size="11.5" font-weight="700" fill="#1e293b">Hash-Based Unique Item Storage</text>
+
+          <!-- Incoming adds -->
+          <rect x="14" y="38" width="108" height="32" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="68" y="58" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">Add("Ali") → true</text>
+
+          <rect x="14" y="82" width="108" height="32" rx="5" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+          <text x="68" y="102" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#991b1b">Add("Ali") → false</text>
+
+          <rect x="14" y="126" width="108" height="32" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="68" y="146" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#1e3a8a">Add("Omar") → true</text>
+
+          <!-- Arrows -->
+          <path d="M124 54 L196 54" stroke="#16a34a" stroke-width="1.6"/>
+          <polygon points="193,50 200,54 193,58" fill="#16a34a"/>
+
+          <path d="M124 98 L175 98" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <text x="155" y="90" text-anchor="middle" font-size="9" font-weight="700" fill="#991b1b">Ignored!</text>
+
+          <path d="M124 142 L196 142" stroke="#2563eb" stroke-width="1.6"/>
+          <polygon points="193,138 200,142 193,146" fill="#2563eb"/>
+
+          <!-- HashSet Buckets -->
+          <g transform="translate(202, 34)">
+            <rect x="0" y="0" width="204" height="36" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="102" y="22" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#166534">Bucket [0] : "Ali"</text>
+
+            <rect x="0" y="44" width="204" height="36" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="102" y="66" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">Bucket [1] : empty</text>
+
+            <rect x="0" y="88" width="204" height="36" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="102" y="110" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">Bucket [2] : "Omar"</text>
+          </g>
+
+          <!-- Set Math Strip -->
+          <rect x="14" y="176" width="392" height="58" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="210" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Built-in Set Operations (O(n))</text>
+          <text x="210" y="214" text-anchor="middle" font-family="monospace" font-size="10" fill="#1e40af">UnionWith (A ∪ B)  •  IntersectWith (A ∩ B)  •  ExceptWith (A - B)  •  SetEquals</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Each unique item is hashed directly into a bucket. When <code>Add("Ali")</code> is called a second time, <code>HashSet</code> sees <code>"Ali"</code> is already in <code>Bucket [0]</code> and returns <code>false</code> without adding a duplicate.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">4. Hash & Sets</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">HashSet&lt;T&gt;</h2>
+            <p class="slide-overview">HashSet<T> is an unordered collection of unique items that uses hashing to prevent duplicates and check membership (Contains) in O(1) time. It also supports mathematical set operations like UnionWith, IntersectWith, and ExceptWith.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Contains</div>
+              <div class="bigo-val">O(1)*</div>
+              <div class="bigo-note">vs List O(n)</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Add / Remove</div>
+              <div class="bigo-val">O(1)*</div>
+              <div class="bigo-note">Returns bool</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Set Math</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Union/Intersect</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Index Access</div>
+              <div class="bigo-val">N/A</div>
+              <div class="bigo-note">Unordered</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Instant O(1) Contains:</strong> Checking if an item exists is O(1) instead of scanning a whole list.</li><li><strong>Automatic Deduplication:</strong> <code>Add()</code> ignores duplicates cleanly and returns <code>false</code>.</li><li><strong>Set Math Methods:</strong> Easily combine, intersect, or diff two collections.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Unordered & No Indexing:</strong> Cannot do <code>set[0]</code> or rely on item order.</li><li><strong>Mutates In-Place:</strong> <code>UnionWith</code> and <code>ExceptWith</code> modify the calling set directly.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Removing Duplicates & Fast Lookups:</strong> Deduplicating IDs/emails, tracking visited nodes in graphs/trees, or comparing two lists for common/missing items.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">Add(x)</span><span class="api-code">Contains(x)</span><span class="api-code">UnionWith()</span><span class="api-code">IntersectWith()</span><span class="api-code">ExceptWith()</span><span class="api-code">SetEquals()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-16">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Two Parallel Sorted Arrays + Binary Search</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="14" y="20" font-size="11" font-weight="700" fill="#1e40af">keys[] (Always Sorted → Binary Search O(log n))</text>
+          <g transform="translate(14, 28)">
+            <rect x="0" y="0" width="74" height="34" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="37" y="21" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">10</text>
+
+            <rect x="78" y="0" width="74" height="34" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="115" y="21" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">25</text>
+
+            <rect x="156" y="0" width="74" height="34" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="193" y="21" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#166534">40</text>
+
+            <rect x="234" y="0" width="74" height="34" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="271" y="21" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">70</text>
+
+            <rect x="312" y="0" width="74" height="34" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3 2"/>
+            <text x="349" y="21" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">_</text>
+          </g>
+
+          <text x="14" y="84" font-size="11" font-weight="700" fill="#166534">values[] (Same Index i → O(1) Index Access)</text>
+          <g transform="translate(14, 92)">
+            <rect x="0" y="0" width="74" height="34" rx="4" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="37" y="21" text-anchor="middle" font-family="monospace" font-size="11" fill="#14532d">"Ten"</text>
+            <text x="37" y="48" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#64748b">[0]</text>
+
+            <rect x="78" y="0" width="74" height="34" rx="4" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="115" y="21" text-anchor="middle" font-family="monospace" font-size="11" fill="#14532d">"Twenty5"</text>
+            <text x="115" y="48" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#64748b">[1]</text>
+
+            <rect x="156" y="0" width="74" height="34" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="193" y="21" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#166534">"Forty"</text>
+            <text x="193" y="48" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#166534">[2]</text>
+
+            <rect x="234" y="0" width="74" height="34" rx="4" fill="#f0fdf4" stroke="#16a34a"/>
+            <text x="271" y="21" text-anchor="middle" font-family="monospace" font-size="11" fill="#14532d">"Seventy"</text>
+            <text x="271" y="48" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#64748b">[3]</text>
+
+            <rect x="312" y="0" width="74" height="34" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="3 2"/>
+            <text x="349" y="21" text-anchor="middle" font-family="monospace" font-size="11" fill="#94a3b8">_</text>
+            <text x="349" y="48" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#94a3b8">[4]</text>
+          </g>
+
+          <rect x="14" y="158" width="392" height="76" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="210" y="178" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Insert Trade-Off: Sorted vs. Unsorted Input</text>
+          <text x="210" y="196" text-anchor="middle" font-size="10" fill="#166534">• Appending already-sorted keys at the end runs in O(1) amortized (no shifting!).</text>
+          <text x="210" y="213" text-anchor="middle" font-size="10" fill="#991b1b">• Inserting key 15 into the middle shifts 25, 40, and 70 right in BOTH arrays → O(n).</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Key <code>40</code> sits at <code>keys[2]</code> and its value <code>"Forty"</code> sits at <code>values[2]</code>, allowing both binary-search key lookup and O(1) index access.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">5. Sorted Collections</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">SortedList&lt;TKey, TValue&gt;</h2>
+            <p class="slide-overview">SortedList<TKey, TValue> keeps key-value pairs sorted by key using two parallel arrays (keys[] and values[]). Lookups use Binary Search in O(log n), and you can access items by index—but inserting unsorted keys shifts elements in O(n).</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Key Lookup</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">Binary search</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Index Access</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Keys[i]/Values[i]</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Insert / Del</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Shifts arrays</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Space</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Very compact</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Low Memory Usage:</strong> Uses two flat arrays with zero tree node overhead.</li><li><strong>O(1) Index Access:</strong> <code>Keys[i]</code> and <code>Values[i]</code> jump to the i-th sorted item directly.</li><li><strong>Fast Iteration:</strong> Scanning sorted keys reads contiguous memory.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Slow Random Inserts:</strong> Inserting keys out of order shifts elements in both arrays in O(n).</li><li><strong>Slower Lookup Than Dictionary:</strong> O(log n) binary search is slower than <code>Dictionary</code>'s O(1).</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Pre-Sorted or Read-Heavy Data:</strong> Loading already-sorted records from SQL, or when you need both key lookup and numeric index access.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">Keys[i] / Values[i]</span><span class="api-code">IndexOfKey()</span><span class="api-code">IndexOfValue()</span><span class="api-code">TryGetValue()</span><span class="api-code">RemoveAt(i)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-17">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Self-Balancing Binary Search Tree (Left < Root < Right)</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <line x1="210" y1="44" x2="125" y2="96" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="210" y1="44" x2="295" y2="96" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="125" y1="96" x2="75" y2="148" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="125" y1="96" x2="170" y2="148" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="295" y1="96" x2="345" y2="148" stroke="#64748b" stroke-width="1.6"/>
+
+          <rect x="166" y="22" width="88" height="34" rx="17" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="210" y="43" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">40 : "D"</text>
+
+          <rect x="81" y="78" width="88" height="34" rx="17" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+          <text x="125" y="99" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">20 : "B"</text>
+
+          <rect x="251" y="78" width="88" height="34" rx="17" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+          <text x="295" y="99" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">60 : "F"</text>
+
+          <rect x="33" y="132" width="84" height="32" rx="16" fill="#1e293b"/>
+          <text x="75" y="152" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#ffffff">10 : "A"</text>
+
+          <rect x="130" y="132" width="84" height="32" rx="16" fill="#1e293b"/>
+          <text x="172" y="152" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#ffffff">30 : "C"</text>
+
+          <rect x="303" y="132" width="84" height="32" rx="16" fill="#1e293b"/>
+          <text x="345" y="152" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#ffffff">75 : "G"</text>
+
+          <rect x="14" y="180" width="392" height="56" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+          <text x="210" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">SortedList vs. SortedDictionary</text>
+          <text x="210" y="217" text-anchor="middle" font-size="10" fill="#14532d">SortedList = less RAM + O(1) index, O(n) insert  |  SortedDictionary = more RAM + O(log n) insert</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Left children are smaller than their parent and right children are larger. Self-balancing keeps the tree shallow so lookup, insert, and delete all run in O(log n).
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">5. Sorted Collections</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">SortedDictionary&lt;TKey, TValue&gt;</h2>
+            <p class="slide-overview">SortedDictionary<TKey, TValue> stores key-value pairs in a self-balancing Binary Search Tree (Red-Black Tree). Random insertions and deletions run in O(log n) without shifting arrays.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Key Lookup</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">Tree walk</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Insert</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">No shifting</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Delete</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">Tree rotate</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Index Access</div>
+              <div class="bigo-val">N/A</div>
+              <div class="bigo-note">No [i] index</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Fast O(log n) Random Inserts:</strong> Inserting or removing unsorted keys never shifts arrays.</li><li><strong>Always Balanced:</strong> Prevents worst-case O(n) tree chains automatically.</li><li><strong>Sorted Iteration:</strong> <code>foreach</code> yields keys in ascending order.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Higher Memory Overhead:</strong> Every entry creates a tree node with parent/child pointers.</li><li><strong>No Index Access:</strong> Cannot do <code>dict.Values[0]</code> like <code>SortedList</code>.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Frequent Inserts/Deletes in a Sorted Map:</strong> Event timelines, price order books, or dynamic leaderboards.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">Add(k, v)</span><span class="api-code">TryGetValue(k, out v)</span><span class="api-code">Remove(k)</span><span class="api-code">Comparer</span><span class="api-code">Keys / Values</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-18">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Sorted Tree + GetViewBetween(20, 50) Range Slice</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <line x1="210" y1="42" x2="120" y2="94" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="210" y1="42" x2="300" y2="94" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="120" y1="94" x2="70" y2="146" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="120" y1="94" x2="170" y2="146" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="300" y1="94" x2="255" y2="146" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="300" y1="94" x2="350" y2="146" stroke="#64748b" stroke-width="1.6"/>
+
+          <circle cx="210" cy="42" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+          <text x="210" y="46" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#166534">40</text>
+
+          <circle cx="120" cy="94" r="20" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+          <text x="120" y="98" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#166534">20</text>
+
+          <circle cx="300" cy="94" r="20" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="300" y="98" text-anchor="middle" font-family="monospace" font-size="12" fill="#475569">60</text>
+
+          <circle cx="70" cy="146" r="19" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="70" y="150" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">10</text>
+          <text x="70" y="177" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563eb">Min</text>
+
+          <circle cx="170" cy="146" r="19" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+          <text x="170" y="150" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#166534">30</text>
+
+          <circle cx="255" cy="146" r="19" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+          <text x="255" y="150" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#166534">50</text>
+
+          <circle cx="350" cy="146" r="19" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="350" y="150" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">80</text>
+          <text x="350" y="177" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563eb">Max</text>
+
+          <rect x="14" y="190" width="392" height="46" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+          <text x="210" y="209" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">var slice = set.GetViewBetween(20, 50); → { 20, 30, 40, 50 }</text>
+          <text x="210" y="225" text-anchor="middle" font-size="9.5" fill="#14532d">Returns a live sub-view without copying the collection!</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Green nodes (<code>20, 30, 40, 50</code>) are returned directly by <code>GetViewBetween(20, 50)</code>. <code>Min</code> (10) and <code>Max</code> (80) sit at the leftmost and rightmost ends.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">5. Sorted Collections</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">SortedSet&lt;T&gt;</h2>
+            <p class="slide-overview">SortedSet<T> is a self-balancing Binary Search Tree of unique items. It keeps elements sorted automatically, gives O(log n) Add/Contains/Remove, and supports fast range queries via GetViewBetween(min, max).</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Add / Remove</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">vs HashSet O(1)</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Contains</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">IComparable</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Min / Max</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">Extreme ends</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Range View</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">GetViewBetween</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Sorted + Unique:</strong> Prevents duplicates while keeping items sorted at all times.</li><li><strong>Range Queries:</strong> <code>GetViewBetween(min, max)</code> slices sub-ranges efficiently.</li><li><strong>Set Math:</strong> Supports <code>UnionWith</code>, <code>IntersectWith</code>, and <code>ExceptWith</code>.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Slower Than HashSet<T>:</strong> O(log n) tree comparisons are slower than O(1) hashing if you don't need sorting.</li><li><strong>Needs Comparison:</strong> Type <code>T</code> must implement <code>IComparable&lt;T&gt;</code> or use an <code>IComparer&lt;T&gt;</code>.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Sorted Unique Items & Range Queries:</strong> Time-window filtering, price range filters, or unique sorted scoreboards.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">Add(x)</span><span class="api-code">Min / Max</span><span class="api-code">GetViewBetween(lo, hi)</span><span class="api-code">Reverse()</span><span class="api-code">TryGetValue()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-19">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Tree Terms & General Tree Structure</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <line x1="210" y1="36" x2="85" y2="92" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="210" y1="36" x2="210" y2="92" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="210" y1="36" x2="335" y2="92" stroke="#64748b" stroke-width="1.6"/>
+
+          <line x1="85" y1="92" x2="45" y2="150" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="85" y1="92" x2="125" y2="150" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="335" y1="92" x2="335" y2="150" stroke="#64748b" stroke-width="1.6"/>
+
+          <rect x="162" y="18" width="96" height="32" rx="6" fill="#1e293b"/>
+          <text x="210" y="38" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">Root (C:\)</text>
+          <text x="315" y="34" font-size="9.5" font-weight="600" fill="#2563eb">Depth 0 (Height 2)</text>
+
+          <rect x="45" y="76" width="80" height="30" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="85" y="95" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#1e3a8a">Users</text>
+
+          <rect x="170" y="76" width="80" height="30" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="210" y="95" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">Temp (Leaf)</text>
+
+          <rect x="295" y="76" width="80" height="30" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="335" y="95" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#1e3a8a">Program</text>
+
+          <rect x="14" y="136" width="62" height="28" rx="5" fill="#f0fdf4" stroke="#16a34a"/>
+          <text x="45" y="154" text-anchor="middle" font-family="monospace" font-size="10" fill="#166534">Ali</text>
+
+          <rect x="94" y="136" width="62" height="28" rx="5" fill="#f0fdf4" stroke="#16a34a"/>
+          <text x="125" y="154" text-anchor="middle" font-family="monospace" font-size="10" fill="#166534">Sara</text>
+
+          <rect x="295" y="136" width="80" height="28" rx="5" fill="#f0fdf4" stroke="#16a34a"/>
+          <text x="335" y="154" text-anchor="middle" font-family="monospace" font-size="10" fill="#166534">App.exe</text>
+
+          <rect x="14" y="180" width="392" height="56" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="210" y="199" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Tree Rules: N Nodes = N - 1 Edges • Zero Cycles • 1 Path Between Any 2 Nodes</text>
+          <text x="210" y="217" text-anchor="middle" font-size="10" fill="#475569">Depth = steps from Root down to node | Height = steps from node down to deepest Leaf</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            <code>C:\</code> is the Root with 3 children (<code>Users</code>, <code>Temp</code>, <code>Program</code>). Green nodes have no children and are called <strong>Leaves</strong>.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">6. Trees, Graphs & Heaps</span>
+              <span class="namespace-pill">Custom</span>
+            </div>
+            <h2 class="slide-title">Tree Anatomy & General Tree</h2>
+            <p class="slide-overview">A Tree is a parent-child hierarchy starting at a single Root node with no cycles. In a General Tree, each node can have unlimited children (stored in a List<Node<T>>).</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Traversal</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">DFS / BFS</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Search</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Unordered</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Add Child</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">List.Add</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Space</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Node + List</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Natural Hierarchy:</strong> Maps directly to folders, menus, comment threads, and XML/JSON.</li><li><strong>Unlimited Children:</strong> Any node can hold as many child nodes as needed.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>O(n) Search:</strong> Finding a node requires checking every branch since items aren't sorted.</li><li><strong>Recursion Stack Limit:</strong> Very deep trees can cause StackOverflowException unless traversed with a Stack/Queue.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Nested Hierarchies:</strong> File explorers, org charts, category trees, and UI component trees.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">T Value</span><span class="api-code">List&lt;Node&lt;T&gt;&gt; Children</span><span class="api-code">DFS (Recursion/Stack)</span><span class="api-code">BFS (Queue)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-20">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">BST Rule & 3 Depth-First Traversal Orders</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <line x1="130" y1="44" x2="72" y2="96" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="130" y1="44" x2="188" y2="96" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="72" y1="96" x2="40" y2="148" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="72" y1="96" x2="104" y2="148" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="188" y1="96" x2="220" y2="148" stroke="#64748b" stroke-width="1.6"/>
+
+          <circle cx="130" cy="44" r="20" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="130" y="48" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">50</text>
+
+          <circle cx="72" cy="96" r="19" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+          <text x="72" y="100" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#166534">30</text>
+
+          <circle cx="188" cy="96" r="19" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+          <text x="188" y="100" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#92400e">70</text>
+
+          <circle cx="40" cy="148" r="17" fill="#f0fdf4" stroke="#16a34a"/>
+          <text x="40" y="152" text-anchor="middle" font-family="monospace" font-size="11" fill="#166534">20</text>
+
+          <circle cx="104" cy="148" r="17" fill="#f0fdf4" stroke="#16a34a"/>
+          <text x="104" y="152" text-anchor="middle" font-family="monospace" font-size="11" fill="#166534">40</text>
+
+          <circle cx="220" cy="148" r="17" fill="#fffbeb" stroke="#d97706"/>
+          <text x="220" y="152" text-anchor="middle" font-family="monospace" font-size="11" fill="#92400e">80</text>
+
+          <rect x="246" y="20" width="160" height="148" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="326" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">DFS Traversals</text>
+          
+          <text x="256" y="60" font-size="10" font-weight="700" fill="#2563eb">Pre-Order (Root-L-R):</text>
+          <text x="256" y="74" font-family="monospace" font-size="9.5" fill="#334155">50, 30, 20, 40, 70, 80</text>
+
+          <text x="256" y="96" font-size="10" font-weight="700" fill="#166534">In-Order (L-Root-R):</text>
+          <text x="256" y="110" font-family="monospace" font-size="9.5" fill="#166534">20, 30, 40, 50, 70, 80</text>
+
+          <text x="256" y="132" font-size="10" font-weight="700" fill="#d97706">Post-Order (L-R-Root):</text>
+          <text x="256" y="146" font-family="monospace" font-size="9.5" fill="#334155">20, 40, 30, 80, 70, 50</text>
+
+          <rect x="14" y="182" width="392" height="54" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+          <text x="210" y="201" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Unbalanced BST Warning</text>
+          <text x="210" y="218" text-anchor="middle" font-size="10" fill="#7f1d1d">Inserting sorted items (10, 20, 30, 40) into a plain BST creates a straight line → O(n)!</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Everything left of <code>50</code> is smaller (<code>20, 30, 40</code>) and everything right is larger (<code>70, 80</code>). <strong>In-Order (Left → Root → Right)</strong> visits items in sorted ascending order.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">6. Trees, Graphs & Heaps</span>
+              <span class="namespace-pill">Custom</span>
+            </div>
+            <h2 class="slide-title">Binary Tree & BST Traversals</h2>
+            <p class="slide-overview">A Binary Tree gives each node at most two children: Left and Right. A Binary Search Tree (BST) keeps Left < Node < Right so searching cuts the tree in half each step (O(log n) when balanced), and In-Order traversal visits items in sorted order.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Balanced Search</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">Halves tree</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Unbalanced</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Skewed line</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Insert / Del</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">When balanced</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Traversals</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Visits all</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Sorted In-Order Output:</strong> In-order traversal reads all elements in sorted order.</li><li><strong>Fast Decisions:</strong> Great for expression trees, math parsers, and binary decision trees.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Needs Balancing:</strong> Plain BSTs degrade to O(n) if inserted in sorted order (use <code>SortedSet</code> / <code>SortedDictionary</code> for built-in balancing).</li><li><strong>Pointer Overhead:</strong> Each node allocates Left and Right references.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Expression & Decision Trees:</strong> Compilers, math formulas, and game AI decision trees.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">Node.Left / Node.Right</span><span class="api-code">PreOrder (Root-L-R)</span><span class="api-code">InOrder (L-Root-R)</span><span class="api-code">PostOrder (L-R-Root)</span><span class="api-code">LevelOrder (BFS)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-21">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Weighted Directed Graph: Adjacency List vs. Matrix</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="85" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Weighted Directed Graph</text>
+          
+          <line x1="56" y1="54" x2="124" y2="54" stroke="#2563eb" stroke-width="1.8"/>
+          <polygon points="121,50 128,54 121,58" fill="#2563eb"/>
+          <text x="92" y="47" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#2563eb">5</text>
+
+          <line x1="42" y1="70" x2="82" y2="128" stroke="#16a34a" stroke-width="1.8"/>
+          <polygon points="77,127 85,132 84,123" fill="#16a34a"/>
+          <text x="52" y="106" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#166534">2</text>
+
+          <line x1="142" y1="70" x2="102" y2="128" stroke="#d97706" stroke-width="1.8"/>
+          <polygon points="100,123 99,132 107,127" fill="#d97706"/>
+          <text x="132" y="106" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#b45309">8</text>
+
+          <circle cx="40" cy="54" r="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="40" y="58" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">A</text>
+
+          <circle cx="144" cy="54" r="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="144" y="58" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">B</text>
+
+          <circle cx="92" cy="144" r="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+          <text x="92" y="148" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#166534">C</text>
+
+          <rect x="186" y="14" width="220" height="74" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+          <text x="296" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Adjacency List (Sparse: O(V + E))</text>
+          <text x="196" y="48" font-family="monospace" font-size="10" fill="#14532d">A → [(B, 5), (C, 2)]</text>
+          <text x="196" y="63" font-family="monospace" font-size="10" fill="#14532d">B → [(C, 8)]</text>
+          <text x="196" y="78" font-family="monospace" font-size="10" fill="#14532d">C → []</text>
+
+          <rect x="186" y="96" width="220" height="78" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="296" y="113" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Adjacency Matrix (Dense: O(V²))</text>
+          <text x="296" y="130" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#1e40af">    A  B  C</text>
+          <text x="296" y="143" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#0f172a">A [ 0, 5, 2 ]</text>
+          <text x="296" y="156" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#0f172a">B [ 0, 0, 8 ]</text>
+          <text x="296" y="169" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#0f172a">C [ 0, 0, 0 ]</text>
+
+          <rect x="14" y="186" width="392" height="50" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="210" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Cycle Protection Rule</text>
+          <text x="210" y="222" text-anchor="middle" font-size="10" fill="#78350f">Always track visited vertices in a HashSet&lt;T&gt; during BFS/DFS to avoid infinite loops!</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            The <strong>Adjacency List</strong> stores only existing connections (best for sparse graphs), while the <strong>Adjacency Matrix</strong> checks whether an edge exists between <code>A</code> and <code>B</code> in O(1).
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">6. Trees, Graphs & Heaps</span>
+              <span class="namespace-pill">Custom (Dictionary&lt;T, List&lt;T&gt;&gt; or T[,])</span>
+            </div>
+            <h2 class="slide-title">Graphs</h2>
+            <p class="slide-overview">A Graph connects vertices (nodes) with edges to model networks where any node can connect to any other node, including cycles. In C#, graphs are built using an Adjacency List (Dictionary) or a 2D Adjacency Matrix.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">List Space</div>
+              <div class="bigo-val">O(V + E)</div>
+              <div class="bigo-note">Sparse graphs</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Matrix Space</div>
+              <div class="bigo-val">O(V²)</div>
+              <div class="bigo-note">Dense graphs</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Edge Check</div>
+              <div class="bigo-val">O(1) / O(deg)</div>
+              <div class="bigo-note">Matrix / List</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">BFS / DFS</div>
+              <div class="bigo-val">O(V + E)</div>
+              <div class="bigo-note">With HashSet</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Models Any Network:</strong> Handles cycles, weighted routes, and many-to-many links that trees cannot.</li><li><strong>Compact Sparse Storage:</strong> Adjacency List only stores real edges.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>No Built-In .NET Class:</strong> Must be built using <code>Dictionary&lt;T, List&lt;T&gt;&gt;</code> or a 2D array.</li><li><strong>Matrix Memory Cost:</strong> A 10,000-node matrix uses 100 million cells even when mostly empty.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Maps, Social Networks & Dependencies:</strong> Road routing (Dijkstra/A*), friend graphs, and task/package dependency order.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">Dictionary&lt;V, List&lt;V&gt;&gt;</span><span class="api-code">int[,] matrix</span><span class="api-code">HashSet&lt;V&gt; visited</span><span class="api-code">BFS (Shortest Path)</span><span class="api-code">DFS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-22">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Min-Heap Tree Mapped to Flat Array Indices</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <line x1="115" y1="36" x2="65" y2="82" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="115" y1="36" x2="165" y2="82" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="65" y1="82" x2="40" y2="128" stroke="#64748b" stroke-width="1.6"/>
+          <line x1="65" y1="82" x2="90" y2="128" stroke="#64748b" stroke-width="1.6"/>
+
+          <circle cx="115" cy="36" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="115" y="40" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#166534">4</text>
+          <text x="148" y="34" font-size="9.5" font-weight="700" fill="#166534">Min [0]</text>
+
+          <circle cx="65" cy="82" r="17" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="65" y="86" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">10</text>
+
+          <circle cx="165" cy="82" r="17" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="165" y="86" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#1e3a8a">8</text>
+
+          <circle cx="40" cy="128" r="16" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="40" y="132" text-anchor="middle" font-family="monospace" font-size="11" fill="#1e3a8a">25</text>
+
+          <circle cx="90" cy="128" r="16" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="90" y="132" text-anchor="middle" font-family="monospace" font-size="11" fill="#1e3a8a">15</text>
+
+          <rect x="206" y="20" width="200" height="116" rx="7" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="306" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Array Index Math (Index i)</text>
+          <text x="218" y="61" font-family="monospace" font-size="10.5" fill="#78350f">Left Child  = 2 * i + 1</text>
+          <text x="218" y="80" font-family="monospace" font-size="10.5" fill="#78350f">Right Child = 2 * i + 2</text>
+          <text x="218" y="99" font-family="monospace" font-size="10.5" fill="#78350f">Parent      = (i - 1) / 2</text>
+          <text x="306" y="122" text-anchor="middle" font-size="9.5" fill="#92400e">No node pointers needed!</text>
+
+          <text x="14" y="164" font-size="10.5" font-weight="700" fill="#334155">Flat Backing Array:</text>
+          <g transform="translate(14, 172)">
+            <rect x="0" y="0" width="74" height="34" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="37" y="21" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#166534">4</text>
+            <text x="37" y="48" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#166534">[0] Root</text>
+
+            <rect x="78" y="0" width="74" height="34" rx="4" fill="#eff6ff" stroke="#2563eb"/>
+            <text x="115" y="21" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">10</text>
+            <text x="115" y="48" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#64748b">[1] L(0)</text>
+
+            <rect x="156" y="0" width="74" height="34" rx="4" fill="#eff6ff" stroke="#2563eb"/>
+            <text x="193" y="21" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">8</text>
+            <text x="193" y="48" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#64748b">[2] R(0)</text>
+
+            <rect x="234" y="0" width="74" height="34" rx="4" fill="#eff6ff" stroke="#2563eb"/>
+            <text x="271" y="21" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">25</text>
+            <text x="271" y="48" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#64748b">[3] L(1)</text>
+
+            <rect x="312" y="0" width="74" height="34" rx="4" fill="#eff6ff" stroke="#2563eb"/>
+            <text x="349" y="21" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1e3a8a">15</text>
+            <text x="349" y="48" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#64748b">[4] R(1)</text>
+          </g>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Only the root <code>[0]</code> is guaranteed to be the smallest element. Siblings are not sorted against each other—it is partially ordered.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">6. Trees, Graphs & Heaps</span>
+              <span class="namespace-pill">Conceptual / Backing Engine of PriorityQueue</span>
+            </div>
+            <h2 class="slide-title">Heap (Min-Heap & Max-Heap)</h2>
+            <p class="slide-overview">A Heap is a complete binary tree stored inside a flat array where every parent is smaller than its children (Min-Heap) or larger than its children (Max-Heap)—giving O(1) access to the minimum or maximum item.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Peek Min/Max</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Index [0]</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Insert</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">Heapify-Up</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Extract Root</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">Heapify-Down</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Search</div>
+              <div class="bigo-val">O(n)</div>
+              <div class="bigo-note">Not sorted</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>O(1) Min/Max Peek:</strong> The smallest (or largest) element is always at index <code>[0]</code>.</li><li><strong>No Pointer Overhead:</strong> Stored inside a flat array using index math.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Not Globally Sorted:</strong> Iterating the array does not give sorted order.</li><li><strong>O(n) Search:</strong> Finding an arbitrary middle item requires a full scan.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Top-K Problems & Priority Queues:</strong> Finding the Top 10 largest/smallest items in a stream, HeapSort, and Dijkstra's algorithm.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">Heapify-Up (SiftUp)</span><span class="api-code">Heapify-Down (SiftDown)</span><span class="api-code">Left = 2i + 1</span><span class="api-code">Right = 2i + 2</span><span class="api-code">Parent = (i - 1) / 2</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide-container" id="slide-23">
+      <div class="slide-grid">
+        <div class="visual-panel">
+          <div class="panel-label">Dequeue by Lowest Priority Value (Min-Heap)</div>
+          <div class="svg-wrapper">
+            <svg viewBox="0 0 420 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <text x="14" y="20" font-size="11" font-weight="700" fill="#334155">1. Enqueue Items in Any Order</text>
+          <g transform="translate(14, 30)">
+            <rect x="0" y="0" width="122" height="36" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+            <text x="61" y="22" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#334155">("Email", 5)</text>
+
+            <rect x="132" y="0" width="126" height="36" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="195" y="22" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#166534">("ServerDown", 1)</text>
+
+            <rect x="268" y="0" width="124" height="36" rx="5" fill="#eff6ff" stroke="#2563eb"/>
+            <text x="330" y="22" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#1e3a8a">("Backup", 3)</text>
+          </g>
+
+          <path d="M210 72 L210 98" stroke="#16a34a" stroke-width="2"/>
+          <polygon points="205,94 215,94 210,102" fill="#16a34a"/>
+          <text x="295" y="90" font-size="10" font-weight="700" fill="#166534">Min-Heap keeps priority 1 at root</text>
+
+          <rect x="14" y="106" width="392" height="56" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="210" y="127" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#166534">pq.Dequeue() → "ServerDown" (Priority 1)</text>
+          <text x="210" y="146" text-anchor="middle" font-size="10" fill="#14532d">Next Dequeue() returns "Backup" (3), then "Email" (5).</text>
+
+          <rect x="14" y="176" width="392" height="60" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="210" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Need Highest Priority First (Max-Heap)?</text>
+          <text x="210" y="213" text-anchor="middle" font-family="monospace" font-size="10" fill="#78350f">Pass -priority OR Comparer&lt;int&gt;.Create((a, b) =&gt; b.CompareTo(a))</text>
+        </svg>
+          </div>
+          <div class="diagram-walkthrough">
+            Even though <code>("Email", 5)</code> entered first, <code>("ServerDown", 1)</code> has the lowest priority number so <code>Dequeue()</code> returns it first.
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="slide-header-block">
+            <div class="header-meta-row">
+              <span class="slide-category">6. Trees, Graphs & Heaps</span>
+              <span class="namespace-pill">System.Collections.Generic</span>
+            </div>
+            <h2 class="slide-title">PriorityQueue&lt;TElement, TPriority&gt;</h2>
+            <p class="slide-overview">PriorityQueue<TElement, TPriority> is a queue that dequeues items based on their priority value rather than insertion order. It uses a Min-Heap internally so the item with the lowest priority value always comes out first.</p>
+          </div>
+          
+          <div>
+            <div class="panel-label" style="margin-bottom: 7px;">Time Complexity</div>
+            <div class="bigo-grid">
+              
+            <div class="bigo-box">
+              <div class="bigo-op">Enqueue</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">Heap insert</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Dequeue</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">Min priority</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">Peek</div>
+              <div class="bigo-val">O(1)</div>
+              <div class="bigo-note">Read root</div>
+            </div>
+            <div class="bigo-box">
+              <div class="bigo-op">EnqueueDequeue</div>
+              <div class="bigo-val">O(log n)</div>
+              <div class="bigo-note">1-pass swap</div>
+            </div>
+            </div>
+          </div>
+          <div class="pros-cons-grid">
+            <div class="pc-card pros">
+              <div class="pc-title">Pros</div>
+              <ul class="pc-list"><li><strong>Built-in Min-Heap:</strong> Handles priority ordering natively in O(log n) with zero extra libraries.</li><li><strong>Separate Payload & Priority:</strong> Keeps your data object separate from its priority value.</li></ul>
+            </div>
+            <div class="pc-card cons">
+              <div class="pc-title">Cons &amp; Pitfalls</div>
+              <ul class="pc-list"><li><strong>Min-Heap by Default:</strong> Lowest priority number comes out first (use negative numbers or a custom comparer for highest-first).</li><li><strong>No UpdatePriority():</strong> Cannot change an existing item's priority in place.</li></ul>
+            </div>
+          </div>
+
+          <div class="choose-box">
+            <div class="choose-title">When to Choose</div>
+            <ul class="choose-list"><li>• <strong>Urgent Job Scheduling & Pathfinding:</strong> Hospital triage, task schedulers, and Dijkstra's shortest-path algorithm.</li></ul>
+          </div>
+
+          <div class="api-strip">
+            <strong>Key API:</strong>
+            <span class="api-code">Enqueue(el, prio)</span><span class="api-code">Dequeue()</span><span class="api-code">TryDequeue(out el, out p)</span><span class="api-code">Peek()</span><span class="api-code">EnqueueDequeue()</span>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="slide-container matrix-slide" id="slide-24">
+  <div class="slide-header-block" style="border-bottom: 1px solid var(--border); padding-bottom: 14px;">
+    <div class="header-meta-row">
+      <span class="slide-category">7. Master Cheat Sheet</span>
+      <span class="namespace-pill">* = Amortized / Average Case</span>
+    </div>
+    <h2 class="slide-title">All C# Data Structures at a Glance</h2>
+    <p class="slide-overview">Side-by-side comparison of internal storage, duplicate rules, ordering, access method, time complexity, and when to choose each structure.</p>
+  </div>
+  <div class="table-scroll">
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>Data Structure</th>
+          <th>Internal Storage</th>
+          <th>Duplicates?</th>
+          <th>Ordering</th>
+          <th>Access Type</th>
+          <th>Access</th>
+          <th>Search</th>
+          <th>Insert / Delete</th>
+          <th>When to Choose</th>
+        </tr>
+      </thead>
+      <tbody>
+    <tr>
+      <td class="col-ds">Array (T[])</td>
+      <td>Contiguous fixed T[]</td>
+      <td>Yes</td>
+      <td>Index order</td>
+      <td>By Index [i]</td>
+      <td class="col-mono">O(1)</td>
+      <td class="col-mono">O(n)</td>
+      <td class="col-mono">N/A (Fixed size)</td>
+      <td>Fixed size, fastest index access</td>
+    </tr>
+    <tr>
+      <td class="col-ds">Jagged Array (T[][])</td>
+      <td>Array of 1D T[] refs</td>
+      <td>Yes</td>
+      <td>Index order</td>
+      <td>By Index [r][c]</td>
+      <td class="col-mono">O(1)</td>
+      <td class="col-mono">O(n)</td>
+      <td class="col-mono">N/A (Fixed size)</td>
+      <td>Uneven row lengths, fast row swaps</td>
+    </tr>
+    <tr>
+      <td class="col-ds">ArrayList</td>
+      <td>Resizing object[]</td>
+      <td>Yes</td>
+      <td>Insertion order</td>
+      <td>By Index [i]</td>
+      <td class="col-mono">O(1)</td>
+      <td class="col-mono">O(n)</td>
+      <td class="col-mono">O(1)* end / O(n) mid</td>
+      <td>Legacy .NET 1.x interop only</td>
+    </tr>
+    <tr>
+      <td class="col-ds">List&lt;T&gt;</td>
+      <td>Resizing generic T[]</td>
+      <td>Yes</td>
+      <td>Insertion order</td>
+      <td>By Index [i]</td>
+      <td class="col-mono">O(1)</td>
+      <td class="col-mono">O(n)</td>
+      <td class="col-mono">O(1)* end / O(n) mid</td>
+      <td>Default general-purpose ordered list</td>
+    </tr>
+    <tr>
+      <td class="col-ds">ObservableCollection&lt;T&gt;</td>
+      <td>List&lt;T&gt; + Events</td>
+      <td>Yes</td>
+      <td>Insertion order</td>
+      <td>By Index [i]</td>
+      <td class="col-mono">O(1)</td>
+      <td class="col-mono">O(n)</td>
+      <td class="col-mono">O(1)* end / O(n) mid</td>
+      <td>WPF / MAUI / WinUI data-bound UI lists</td>
+    </tr>
+    <tr>
+      <td class="col-ds">LinkedList&lt;T&gt;</td>
+      <td>Doubly-linked nodes</td>
+      <td>Yes</td>
+      <td>Insertion order</td>
+      <td>Sequential / Node</td>
+      <td class="col-mono">O(n) walk</td>
+      <td class="col-mono">O(n)</td>
+      <td class="col-mono">O(1) with node ref</td>
+      <td>LRU caches, O(1) splice without shifting</td>
+    </tr>
+    <tr>
+      <td class="col-ds">Stack&lt;T&gt;</td>
+      <td>Array-backed LIFO</td>
+      <td>Yes</td>
+      <td>LIFO</td>
+      <td>Top Only (Peek)</td>
+      <td class="col-mono">O(1)</td>
+      <td class="col-mono">O(n)</td>
+      <td class="col-mono">O(1)* Push / O(1) Pop</td>
+      <td>Undo/Redo, parsing, iterative DFS</td>
+    </tr>
+    <tr>
+      <td class="col-ds">Queue&lt;T&gt;</td>
+      <td>Circular array FIFO</td>
+      <td>Yes</td>
+      <td>FIFO</td>
+      <td>Front Only (Peek)</td>
+      <td class="col-mono">O(1)</td>
+      <td class="col-mono">O(n)</td>
+      <td class="col-mono">O(1)* Enq / O(1) Deq</td>
+      <td>Job pipelines, message buffers, BFS</td>
+    </tr>
+    <tr>
+      <td class="col-ds">BitArray</td>
+      <td>Packed 32-bit int[]</td>
+      <td>Yes</td>
+      <td>Index order</td>
+      <td>By Bit Index [i]</td>
+      <td class="col-mono">O(1)</td>
+      <td class="col-mono">O(n)</td>
+      <td class="col-mono">O(n) resize</td>
+      <td>Large boolean flag masks (8x less RAM)</td>
+    </tr>
+    <tr>
+      <td class="col-ds">ValueTuple (T1, T2)</td>
+      <td>Stack value struct</td>
+      <td>Yes</td>
+      <td>Fixed fields</td>
+      <td>By Field Name</td>
+      <td class="col-mono">O(1)</td>
+      <td class="col-mono">N/A</td>
+      <td class="col-mono">N/A (Fixed fields)</td>
+      <td>Returning 2–3 values from a method</td>
+    </tr>
+    <tr>
+      <td class="col-ds">Hashtable</td>
+      <td>Non-generic buckets</td>
+      <td>Unique keys</td>
+      <td>Unordered</td>
+      <td>By Key [k]</td>
+      <td class="col-mono">O(1)*</td>
+      <td class="col-mono">O(1)*</td>
+      <td class="col-mono">O(1)* (boxes k/v)</td>
+      <td>Legacy interop only</td>
+    </tr>
+    <tr>
+      <td class="col-ds">Dictionary&lt;K, V&gt;</td>
+      <td>Hash buckets</td>
+      <td>Unique keys</td>
+      <td>Unordered</td>
+      <td>By Key [k]</td>
+      <td class="col-mono">O(1)*</td>
+      <td class="col-mono">O(1)*</td>
+      <td class="col-mono">O(1)*</td>
+      <td>Go-to fast key-value lookup & caching</td>
+    </tr>
+    <tr>
+      <td class="col-ds">HashSet&lt;T&gt;</td>
+      <td>Hash buckets</td>
+      <td>No (Unique)</td>
+      <td>Unordered</td>
+      <td>By Value (Contains)</td>
+      <td class="col-mono">N/A</td>
+      <td class="col-mono">O(1)*</td>
+      <td class="col-mono">O(1)*</td>
+      <td>Deduplication, O(1) Contains, set math</td>
+    </tr>
+    <tr>
+      <td class="col-ds">SortedList&lt;K, V&gt;</td>
+      <td>2 parallel sorted arrays</td>
+      <td>Unique keys</td>
+      <td>Sorted by Key</td>
+      <td>By Key or Index [i]</td>
+      <td class="col-mono">O(1) idx / O(log n) key</td>
+      <td class="col-mono">O(log n)</td>
+      <td class="col-mono">O(n) shift</td>
+      <td>Compact sorted map + O(1) index access</td>
+    </tr>
+    <tr>
+      <td class="col-ds">SortedDictionary&lt;K, V&gt;</td>
+      <td>Red-Black Tree</td>
+      <td>Unique keys</td>
+      <td>Sorted by Key</td>
+      <td>By Key [k]</td>
+      <td class="col-mono">O(log n)</td>
+      <td class="col-mono">O(log n)</td>
+      <td class="col-mono">O(log n)</td>
+      <td>Frequent random inserts in sorted map</td>
+    </tr>
+    <tr>
+      <td class="col-ds">SortedSet&lt;T&gt;</td>
+      <td>Red-Black Tree</td>
+      <td>No (Unique)</td>
+      <td>Sorted</td>
+      <td>By Value / Range</td>
+      <td class="col-mono">O(log n)</td>
+      <td class="col-mono">O(log n)</td>
+      <td class="col-mono">O(log n)</td>
+      <td>Sorted unique items + range slices</td>
+    </tr>
+    <tr>
+      <td class="col-ds">General Tree</td>
+      <td>Node + List&lt;Node&gt;</td>
+      <td>Yes</td>
+      <td>Hierarchy</td>
+      <td>Tree Traversal</td>
+      <td class="col-mono">O(n)</td>
+      <td class="col-mono">O(n)</td>
+      <td class="col-mono">O(1) add child</td>
+      <td>File systems, org charts, UI trees</td>
+    </tr>
+    <tr>
+      <td class="col-ds">Binary Search Tree</td>
+      <td>Node (Left, Right)</td>
+      <td>Usually No</td>
+      <td>Left &lt; Root &lt; Right</td>
+      <td>Tree Walk</td>
+      <td class="col-mono">O(log n) bal / O(n) skew</td>
+      <td class="col-mono">O(log n) bal / O(n) skew</td>
+      <td class="col-mono">O(log n) bal / O(n) skew</td>
+      <td>Expression trees, sorted In-Order walk</td>
+    </tr>
+    <tr>
+      <td class="col-ds">Graph</td>
+      <td>Adj List or Matrix</td>
+      <td>Yes</td>
+      <td>Network / Cycles</td>
+      <td>Vertex / Edge</td>
+      <td class="col-mono">O(1) matrix / O(deg)</td>
+      <td class="col-mono">O(V + E)</td>
+      <td class="col-mono">O(1) add edge</td>
+      <td>Routing, social graphs, dependencies</td>
+    </tr>
+    <tr>
+      <td class="col-ds">Heap / PriorityQueue</td>
+      <td>Array-backed Min-Heap</td>
+      <td>Yes</td>
+      <td>Priority order</td>
+      <td>Min/Max Root Only</td>
+      <td class="col-mono">O(1) Peek</td>
+      <td class="col-mono">O(n)</td>
+      <td class="col-mono">O(log n) Enq / Deq</td>
+      <td>Priority scheduling, Dijkstra, Top-K</td>
+    </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+  </main>
+
+<script>
+  let currentSlide = 0;
+  const totalSlides = 25;
+
+  function goToSlide(index) {
+    if (index < 0 || index >= totalSlides) return;
+    document.querySelectorAll('.slide-container').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.toc-item').forEach(el => el.classList.remove('active'));
+
+    const targetSlide = document.getElementById('slide-' + index);
+    const targetBtn = document.querySelector(`.toc-item[data-slide="${index}"]`);
+
+    if (targetSlide) targetSlide.classList.add('active');
+    if (targetBtn) {
+      targetBtn.classList.add('active');
+      targetBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    currentSlide = index;
+    document.getElementById('slideCounter').textContent = `Slide ${index + 1} / ${totalSlides}`;
+    document.querySelector('.main-stage').scrollTop = 0;
+  }
+
+  function nextSlide() {
+    goToSlide((currentSlide + 1) % totalSlides);
+  }
+
+  function prevSlide() {
+    goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
+  }
+
+  function filterToc(query) {
+    const q = query.toLowerCase().trim();
+    document.querySelectorAll('.toc-group').forEach(group => {
+      let anyVisible = false;
+      group.querySelectorAll('.toc-item').forEach(btn => {
+        const match = btn.textContent.toLowerCase().includes(q);
+        btn.style.display = match ? 'flex' : 'none';
+        if (match) anyVisible = true;
+      });
+      group.style.display = anyVisible ? 'block' : 'none';
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (document.activeElement.id === 'tocSearch') return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      nextSlide();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      prevSlide();
+    }
+  });
+</script>
+
+</body>
+</html>
