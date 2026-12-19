@@ -1,0 +1,6 @@
+@Server_Side_Code_HostAddress = http://localhost:5212
+
+GET {{Server_Side_Code_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
