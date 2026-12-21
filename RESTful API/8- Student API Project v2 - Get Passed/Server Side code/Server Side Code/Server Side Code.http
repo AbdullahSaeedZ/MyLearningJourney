@@ -1,0 +1,6 @@
+@Server_Side_code_HostAddress = http://localhost:5212
+
+GET {{Server_Side_code_HostAddress}}/api/Students/
+Accept: application/json
+
+###
