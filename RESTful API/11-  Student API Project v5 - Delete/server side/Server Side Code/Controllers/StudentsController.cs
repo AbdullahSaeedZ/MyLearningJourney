@@ -1,0 +1,105 @@
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using server_side.Models;
+using server_side.Repos;
+
+// HTTP DELETE Theory:
+// - Purpose: Removes an existing resource identified by its route ID.
+// - Return type: ActionResult (non-generic) when no resource object is returned.
+// - Common status codes:
+//     * 200 OK        -> Deleted, returning a confirmation message.
+//     * 204 NoContent -> Deleted, returning an empty body (very common in REST APIs).
+//     * 400 BadRequest / 404 NotFound -> Invalid ID or resource doesn't exist.
+
+namespace Server_Side_code
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class StudentsController : ControllerBase
+    {
+        [HttpGet("GetAllStudents")]
+        [ProducesResponseType<IEnumerable<Student>>(StatusCodes.Status200OK)]
+        public ActionResult<IEnumerable<Student>> GetAllStudents()
+        {
+            return Ok(StudentsRepo.StudentsList);
+        }
+
+        [HttpGet("GetPassedStudents")]
+        [ProducesResponseType<IEnumerable<Student>>(StatusCodes.Status200OK)]
+        public ActionResult<IEnumerable<Student>> GetPassedStudents()
+        {
+            IEnumerable<Student> passed = StudentsRepo.StudentsList
+                .Where(student => student.Grade >= 60);
+
+            return Ok(passed);
+        }
+
+        // Added Name = "GetStudentById" (internal alias) so AddNewStudent can
+        // reference this route without hardcoding its URL string.
+        [HttpGet("GetStudentByID/{id}", Name = "GetStudentById")]
+        [ProducesResponseType<Student>(StatusCodes.Status200OK)]
+        [ProducesResponseType<string>(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType<string>(StatusCodes.Status404NotFound)]
+        public ActionResult<Student> GetStudentById(int id)
+        {
+            if (id < 1)
+                return BadRequest("ID is not valid.");
+
+            Student? student = StudentsRepo.StudentsList.FirstOrDefault(s => s.Id == id);
+            if (student == null)
+                return NotFound($"Student with ID {id} was not found.");
+
+            return Ok(student);
+        }
+
+        [HttpGet("GetAvgGrade")]
+        [ProducesResponseType<double>(StatusCodes.Status200OK)]
+        [ProducesResponseType<string>(StatusCodes.Status404NotFound)]
+        public ActionResult<double> GetAverageGrade()
+        {
+            if (StudentsRepo.StudentsList.Count == 0)
+                return NotFound("No Grades Found.");
+
+            double avg = StudentsRepo.StudentsList.Average(student => student.Grade);
+            return Ok(avg);
+        }
+
+        [HttpPost("AddNewStudent")]
+        [ProducesResponseType<Student>(StatusCodes.Status201Created)] // 201, not 200
+        [ProducesResponseType<string>(StatusCodes.Status400BadRequest)]
+        public ActionResult<Student> AddNewStudent(Student newStudent)
+        {
+            if (newStudent == null || string.IsNullOrWhiteSpace(newStudent.Name) ||
+                newStudent.Age < 0 || newStudent.Grade < 0)
+            {
+                return BadRequest("Invalid Values.");
+            }
+
+            // Max + 1 prevents duplicate IDs if items are ever deleted
+            newStudent.Id = StudentsRepo.StudentsList.Count > 0
+                ? StudentsRepo.StudentsList.Max(s => s.Id) + 1
+                : 1;
+
+            StudentsRepo.StudentsList.Add(newStudent);
+
+            // Returns 201 Created + Location header pointing to GetStudentByID/{newId} + JSON body
+            return CreatedAtRoute("GetStudentById", new { id = newStudent.Id }, newStudent);
+        }
+
+        [HttpDelete("DeleteStudent/{id}")]
+        [ProducesResponseType<string>(StatusCodes.Status200OK)]
+        [ProducesResponseType<string>(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType<string>(StatusCodes.Status404NotFound)]
+        public ActionResult DeleteStudentById( int id) // since no data sent back, we use ActionResult, we just send the ok object with a message
+        {
+            if (id < 1) return BadRequest($"ID: {id} is not valid.");
+            
+            Student? student = StudentsRepo.StudentsList.FirstOrDefault(x => x.Id == id);
+            if (student == null) return NotFound($"ID: {id} was not found.");
+
+            StudentsRepo.StudentsList.Remove(student);
+            return Ok($"student with ID: {id} was deleted successfully.");
+        }
+        
+    }
+}
