@@ -3,13 +3,14 @@ using Microsoft.AspNetCore.Mvc;
 using server_side.Models;
 using server_side.Repos;
 
-// HTTP DELETE Theory:
-// - Purpose: Removes an existing resource identified by its route ID.
-// - Return type: ActionResult (non-generic) when no resource object is returned.
+// HTTP PUT Theory:
+// - Purpose: Replaces/updates an existing resource identified by its route ID with the payload in the request body.
+// - Return type: ActionResult (non-generic) when returning no body, or ActionResult<T> if returning the updated resource.
 // - Common status codes:
-//     * 200 OK        -> Deleted, returning a confirmation message.
-//     * 204 NoContent -> Deleted, returning an empty body (very common in REST APIs).
-//     * 400 BadRequest / 404 NotFound -> Invalid ID or resource doesn't exist.
+//     * 200 OK        -> Updated, returning the updated resource (or a confirmation message).
+//     * 204 NoContent -> Updated, returning an empty body (very common in REST APIs).
+//     * 400 BadRequest -> Invalid data, failed validation, or route ID doesn't match the body ID.
+//     * 404 NotFound  -> Resource with that ID doesn't exist.
 
 namespace Server_Side_code
 {
