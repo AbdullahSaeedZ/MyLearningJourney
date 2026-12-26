@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "API", "API\API.csproj", "{971C1270-10BF-41B2-A9CE-A919227DF1D9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Business", "Business\Business.csproj", "{63DFD5E0-F424-4435-BD07-BDA2C9420BBB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Data", "Data\Data.csproj", "{FC5969EE-DB51-44E7-AA15-2A773BDC912F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{971C1270-10BF-41B2-A9CE-A919227DF1D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{971C1270-10BF-41B2-A9CE-A919227DF1D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{971C1270-10BF-41B2-A9CE-A919227DF1D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{971C1270-10BF-41B2-A9CE-A919227DF1D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{63DFD5E0-F424-4435-BD07-BDA2C9420BBB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{63DFD5E0-F424-4435-BD07-BDA2C9420BBB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{63DFD5E0-F424-4435-BD07-BDA2C9420BBB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{63DFD5E0-F424-4435-BD07-BDA2C9420BBB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC5969EE-DB51-44E7-AA15-2A773BDC912F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC5969EE-DB51-44E7-AA15-2A773BDC912F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC5969EE-DB51-44E7-AA15-2A773BDC912F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC5969EE-DB51-44E7-AA15-2A773BDC912F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

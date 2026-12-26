@@ -4,16 +4,21 @@
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
-        <RootNamespace>_13__API_Project_3_Tier_with_Database</RootNamespace>
+        <RootNamespace>_14__Student_API_Project_3_Tier_with_Database</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12"/>
+        <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.3" />
         <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1"/>
     </ItemGroup>
 
     <ItemGroup>
-        <Folder Include="Controllers\"/>
+      <Folder Include="Controllers\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Business\Business.csproj" />
     </ItemGroup>
 
 </Project>
